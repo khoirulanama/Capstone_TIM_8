@@ -1,4 +1,4 @@
-# Protokol Evaluasi Tim 8 — Klasifikasi Beban Tak Seimbang Kipas dari Audio
+# Protokol Evaluasi Tim 8 — Klasifikasi Beban Tak Seimbang Kipas dari Getaran (IMU)
 
 Diisi Penjaga Data & Evaluasi (Devi Rahayu) pada Sprint 0/1, digabung ke `main` lewat *pull request*
 yang disetujui pembimbing, lalu **dibekukan**. Perubahan setelah itu hanya lewat *pull request* baru
@@ -7,7 +7,7 @@ yang disetujui pembimbing.
 > **STATUS: DRAF — menunggu review rekan dan persetujuan pembimbing (belum dibekukan).** Data asli meja
 > (sesi `sesi-20261116-182908`) diterima 19 Nov 2026 dan sudah dicocokkan: 144 kondisi, nama kolom
 > `label.csv`/`imu.csv` terverifikasi, `periksa_mutu` dijalankan (hasil di `data/CATATAN-SESI.md`).
-> Butir bertanda ⟨…⟩ yang tersisa hanya tautan penyimpanan, `data_hash` beku, dan persetujuan pembimbing.
+> Butir bertanda ⟨…⟩ yang tersisa hanya tautan penyimpanan dan persetujuan pembimbing.
 
 | Butir | Isi |
 |---|---|
@@ -15,7 +15,7 @@ yang disetujui pembimbing.
 | Sumber dataset | Data primer meja uji Ruang Cerdas 5 V, sesi direkam 16 Nov 2026 (folder `sesi-20261116-182908`; slot semula 10 Nov diundur), diterima tim 19 Nov 2026 sebagai arsip `tim08_sesi-20261116-182908.tar.gz`, rencana `t08-kipas-tak-seimbang.yaml`. Tautan penyimpanan tim: ⟨isi⟩. (`github.com/sains-data/capstone-dl-2026-starter` hanya berisi kode, bukan data.) |
 | Jenis tugas (`TUGAS`) | klasifikasi, 4 kelas |
 | Target / label | taraf `beban_kipas` ∈ {0, 1, 2, 3 mur} — berasal dari desain eksperimen dan diperiksa pembimbing sebelum Enter; bukan dari penebakan pasca-rekam |
-| Masukan model | `imu.csv` baris `imu = k` (kipas), 6 kanal (ax, ay, az, gx, gy, gz); laju terukur ≈ 386 Hz (bukan 400 Hz), jadi tiap jendela 1 detik diinterpolasi linear ke tensor (6, 400); 1 detik pertama tiap kondisi dibuang; jendela dengan kurang dari 360 sampel atau celah lebih dari 0,05 detik dibuang (88 dari 2448 jendela); kondisi terganggu menurut lembar sesi dikeluarkan (pada sesi ini: tidak ada) |
+| Masukan model | `imu.csv` baris `imu = k` (kipas), 6 kanal (ax, ay, az, gx, gy, gz); laju terukur ≈ 386 Hz (bukan 400 Hz), jadi tiap jendela 1 detik diinterpolasi linear ke tensor (6, 400); 1 detik pertama tiap kondisi dibuang; jendela dengan kurang dari 360 sampel atau celah lebih dari 0,05 detik dibuang (88 dari 2448 jendela); kondisi yang dibatalkan atau dibuang menurut log.txt sesi dikeluarkan (pada sesi ini: tidak ada; log.txt mencatat 144/144 kondisi selesai) |
 | Rencana yang direkam | 4 kecepatan kipas (PWM 100/160/220/255) × 4 taraf mur; 12 blok (3 pemasangan per taraf). Rencana yang benar-benar direkam: 3 ulangan per kecepatan, durasi 18 detik, jeda 2 detik ⇒ 12 kondisi/blok, **144 kondisi** (usulan 96 kondisi/12 detik tidak dipakai) |
 | Faktor pengganggu | Kecepatan kipas (empat taraf) bukan label; dilaporkan sebagai analisis kesalahan per kecepatan |
 | Satuan pemisahan | **Blok** (satu pemasangan mur). Tiga blok per taraf ⇒ tiga lipatan: lipatan *k* memuat pemasangan ke-*k* dari keempat taraf |
@@ -26,7 +26,7 @@ yang disetujui pembimbing.
 | Metrik utama untuk komparasi | macro-F1 (juga akurasi); rerata ± simpangan baku dari 3 seed; ukuran ONNX (KB) dan latensi (ms) di laptop meja |
 | Anggaran komputasi per run | ≤ 20 menit CPU laptop (data kecil: ≈ 0,5–2 menit per run; AE ≈ 95 detik di CPU) |
 | Evaluasi data uji | Sekali per lipatan, oleh Penjaga Data, pada sprint terakhir: `--final` untuk lipatan 0, 1, 2 (masing-masing 3 seed). Tidak ada pemilihan model atau penyetelan berdasarkan data uji |
-| `data_hash` saat dibekukan | ⟨dari `results/baseline/metrics.json`⟩; sha256 `label.csv` sesi ini: `234086bd36699773f62fe3b8989b0c9ff181b56bfd4f29fd3e343bc9b7dcea71` |
+| `data_hash` saat dibekukan | e952a9c409e0cba3252bf3ec1e64c656 (sama pada keempat anggota tim; dihitung dari label.csv dan imu.csv sesi ini); sha256 `label.csv` sesi ini: `234086bd36699773f62fe3b8989b0c9ff181b56bfd4f29fd3e343bc9b7dcea71` |
 
 Disetujui pembimbing pada: ⟨…⟩ (tautan *pull request*: ⟨…⟩)
 
