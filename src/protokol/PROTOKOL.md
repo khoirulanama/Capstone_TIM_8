@@ -7,12 +7,12 @@ yang disetujui pembimbing.
 > **STATUS: DRAF — menunggu review rekan dan persetujuan pembimbing (belum dibekukan).** Data asli meja
 > (sesi `sesi-20261116-182908`) diterima 19 Nov 2026 dan sudah dicocokkan: 144 kondisi, nama kolom
 > `label.csv`/`imu.csv` terverifikasi, `periksa_mutu` dijalankan (hasil di `data/CATATAN-SESI.md`).
-> Butir bertanda ⟨…⟩ yang tersisa hanya tautan penyimpanan dan persetujuan pembimbing.
+> Butir bertanda ⟨…⟩ yang tersisa hanya persetujuan pembimbing.
 
 | Butir | Isi |
 |---|---|
 | Kasus (kartu Kasus tim) | Diagnosis beban tak seimbang kipas dari getaran; pilar Mesin dan energi; pembimbing Christyan Tamaro Nadeak |
-| Sumber dataset | Data primer meja uji Ruang Cerdas 5 V, sesi direkam 16 Nov 2026 (folder `sesi-20261116-182908`; slot semula 10 Nov diundur), diterima tim 19 Nov 2026 sebagai arsip `tim08_sesi-20261116-182908.tar.gz`, rencana `t08-kipas-tak-seimbang.yaml`. Tautan penyimpanan tim: ⟨isi⟩. (`github.com/sains-data/capstone-dl-2026-starter` hanya berisi kode, bukan data.) |
+| Sumber dataset | Data primer meja uji Ruang Cerdas 5 V, sesi direkam 16 Nov 2026 (folder `sesi-20261116-182908`; slot semula 10 Nov diundur), diterima tim 19 Nov 2026 sebagai arsip `tim08_sesi-20261116-182908.tar.gz`, rencana `t08-kipas-tak-seimbang.yaml`. Tautan penyimpanan tim: diunduh dari portal https://sd.itera.ac.id/ (arsip meja 5 V, path meja-5v-01/eksperimen/tim08/sesi-20261116-182908.tar.gz) pada 19 Nov 2026; tautan unduhan dari portal bertanda tangan dan kedaluwarsa dalam 15 menit, jadi tidak dicantumkan. Tiap anggota memegang salinan lokal yang tidak di-commit (data_hash keempat anggota sama). (`github.com/sains-data/capstone-dl-2026-starter` hanya berisi kode, bukan data.) |
 | Jenis tugas (`TUGAS`) | klasifikasi, 4 kelas |
 | Target / label | taraf `beban_kipas` ∈ {0, 1, 2, 3 mur} — berasal dari desain eksperimen dan diperiksa pembimbing sebelum Enter; bukan dari penebakan pasca-rekam |
 | Masukan model | `imu.csv` baris `imu = k` (kipas), 6 kanal (ax, ay, az, gx, gy, gz); laju terukur ≈ 386 Hz (bukan 400 Hz), jadi tiap jendela 1 detik diinterpolasi linear ke tensor (6, 400); 1 detik pertama tiap kondisi dibuang; jendela dengan kurang dari 360 sampel atau celah lebih dari 0,05 detik dibuang (88 dari 2448 jendela); kondisi yang dibatalkan atau dibuang menurut log.txt sesi dikeluarkan (pada sesi ini: tidak ada; log.txt mencatat 144/144 kondisi selesai) |
