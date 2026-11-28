@@ -56,8 +56,9 @@ for r in label.itertuples():
 kond = df.merge(pd.DataFrame(isi), on="no")
 kond["pemasangan"] = kond["ulangan"] + 1
 kond["fs"] = kond["fs"].round(1)
+kond["rasio_rms"] = (kond["rms"] / kond.groupby("kipas")["rms"].transform("median")).round(1)   # terhadap median kecepatan yang sama
 kond["rms"] = kond["rms"].round(4)
-kond[["no", "blok", "pemasangan", "kipas", "beban", "fs", "celah_maks_detik", "rms", "jendela_total", "jendela_dibuang"]].to_csv(
+kond[["no", "blok", "pemasangan", "kipas", "beban", "fs", "celah_maks_detik", "rms", "rasio_rms", "jendela_total", "jendela_dibuang"]].to_csv(
     KELUAR / "kondisi-qc-123450010.csv", index=False)
 
 tot, drop = int(kond["jendela_total"].sum()), int(kond["jendela_dibuang"].sum())
@@ -91,6 +92,14 @@ t2.insert(0, "kecepatan (PWM)", t2.index)
 K.append(tabel(t2.reset_index(drop=True)))
 K.append("")
 
+K.append("## 2b. Kondisi dengan RMS jauh di atas kondisi lain\n")
+tinggi = kond[kond["rasio_rms"] > 3].sort_values("rasio_rms", ascending=False)
+K.append(f"Ambang: RMS lebih dari 3 kali median kecepatan kipas yang sama (angka 3 adalah perkiraan). Ditemukan {len(tinggi)} dari {len(kond)} kondisi.\n")
+if len(tinggi):
+    K.append(tabel(tinggi[["no", "blok", "pemasangan", "kipas", "beban", "rms", "rasio_rms", "celah_maks_detik", "jendela_total", "jendela_dibuang"]]))
+    K.append("")
+    K.append("Kondisi ini tidak dikeluarkan; jendelanya ikut dipakai. Belum diperiksa apakah lonjakan hanya beberapa sampel atau berlangsung sepanjang kondisi, dan belum diuji pengaruhnya pada normalisasi dan hasil model.\n")
+
 K.append("## 3. Dampak anomali pada jendela yang dipakai\n")
 K.append(f"- Jendela 1 detik (setelah 1 detik pertama tiap kondisi dibuang): {tot} terbentuk, {drop} dibuang otomatis ({100 * drop / tot:.1f}%) karena sampel kurang atau celah > {jendela.MAKS_CELAH} s.")
 K.append(f"- Dari {drop} jendela yang dibuang, {drop_rendah} berasal dari {len(rendah)} kondisi berlaju rendah; sisanya {drop - drop_rendah} dari kondisi lain.")
@@ -115,7 +124,8 @@ if (rasio < AMBANG_RASIO).any():
         K.append(f"- Kecepatan {kp}: RMS 0 mur terendah pada pemasangan {int(baris.idxmin())}, tertinggi pada pemasangan {int(baris.idxmax())}. "
                  f"Pemasangan {int(baris.idxmin())} menjadi data uji di lipatan "
                  f"{[x['lipatan'] for x in peran if x['uji'] == int(baris.idxmin())]}, "
-                 f"validasi di lipatan {[x['lipatan'] for x in peran if x['validasi'] == int(baris.idxmin())]}.")
+                 f"validasi di lipatan {[x['lipatan'] for x in peran if x['validasi'] == int(baris.idxmin())]}, "
+                 f"latih di lipatan {[x['lipatan'] for x in peran if x['latih'] == int(baris.idxmin())]}.")
 K.append("\nBelum diuji: seberapa besar anomali ini mengubah hasil model (belum ada pengujian tanpa kondisi anomali).")
 
 (KELUAR / "ringkasan-qc-123450010.md").write_text("\n".join(K) + "\n", encoding="utf-8")
