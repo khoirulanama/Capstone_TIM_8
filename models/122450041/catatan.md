@@ -40,7 +40,7 @@ Penyetelan pada validasi lipatan 0 dijadwalkan Sprint 2.
 
 | Konfigurasi | hidden | layers | dropout | lr | batch | Val macro-F1 | Catatan |
 |---|---:|---:|---:|---:|---:|---:|---|
-| A1 (dipakai Sprint 1) | 64 | 2 | 0.25 | 1e-3 | 64 | 0.1990 | seed 1, data primer |
+| A1 (dipakai Sprint 1) | 64 | 2 | 0.25 | 1e-3 | 64 | 0.1764 | seed 1, data primer, `--epochs 8` |
 | A2 | — | — | — | — | — | — | Sprint 2 |
 | A3 | — | — | — | — | — | — | Sprint 2 |
 
@@ -88,31 +88,36 @@ Perintah: `python models/122450041/run.py --seed 1` (lipatan 0, perangkat CPU la
 |---|---|
 | Data | IMU 6 kanal, sesi `sesi-20261116-182908` |
 | Split | lipatan 0: latih 1.442 / validasi 809 / uji 807 jendela |
-| `val_acc` | **0.2460** |
-| `val_macro_f1` (metrik utama) | **0.1990** |
-| Durasi pelatihan | 832,7 detik (≈ 13,9 menit; anggaran ≤ 20 menit) |
+| `val_acc` | **0.252163** (0,2522) |
+| `val_macro_f1` (metrik utama) | **0.176390** (0,1764) |
+| Durasi pelatihan | 547,1 detik (≈ 9,1 menit; anggaran ≤ 20 menit) |
 | `data_hash` | `e952a9c409e0cba3252bf3ec1e64c656` (sama dengan `data/MANIFEST.json`) |
-| Epoch terbaik | 13 dari 30 (early stop) |
+| Epoch | 8 (bawaan `run.py` di `main`) |
+
+> **Riwayat:** PR #20 (19 Nov, `--epochs 30`, early stop epoch 13) mencatat
+> `val_acc 0.2460` / `val_macro_f1 0.1990` / 832,7 detik. Commit `dc8fb25`
+> (29 Nov) mengubah bawaan menjadi `--epochs 8` dan menjalankan ulang seluruh
+> jalur lewat `run_all.py`; angka di tabel mengikuti artefak resmi di `main`.
 
 Pembanding non-DL tim (fitur statistik + FFT + Random Forest, seed 1, data yang sama):
 
 | Model | val_acc | val_macro_f1 |
 |---|---:|---:|
-| RNN/GRU (122450041) | 0.2460 | **0.1990** |
+| RNN/GRU (122450041) | 0.2522 | **0.1764** |
 | Random Forest non-DL | 0.1953 | 0.1735 |
 
 Analisis kesalahan (matriks konfusi validasi, baris = label, kolom = prediksi):
 
 ```
         pred 0  pred 1  pred 2  pred 3
-0 mur     102      47      18      37
-1 mur     106      76       2      20
-2 mur      56     135       1      11
-3 mur      80      90       8      20
+0 mur     149      23      25       7
+1 mur     150      47       2       5
+2 mur      81     116       1       5
+3 mur     112      66      13       7
 ```
 
-Model condong memprediksi kelas 0–1 dan hampir tidak pernah memilih kelas 2
-(1 dari 203 jendela). Ini konsisten dengan catatan sesi bahwa getaran tidak naik
-rapi mengikuti jumlah mur dan variasi antar-pemasangan lebih besar daripada
-pengaruh mur. Belum ada tuning/ablation; hasil ini bukan estimasi akhir.
-Data uji **belum** dievaluasi.
+Model condong memprediksi kelas 0–1; hanya 1 dari 203 jendela kelas 2 yang
+diprediksi benar (dari 41 prediksi kelas 2). Ini konsisten dengan catatan sesi
+bahwa getaran tidak naik rapi mengikuti jumlah mur dan variasi antar-pemasangan
+lebih besar daripada pengaruh mur. Belum ada tuning/ablation; hasil ini bukan
+estimasi akhir. Data uji **belum** dievaluasi.
