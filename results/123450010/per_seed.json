@@ -1,10 +1,10 @@
 {
   "1": {
     "metrik": {
-      "val_acc": 0.322304,
-      "val_macro_f1": 0.300991
+      "val_acc": 0.321078,
+      "val_macro_f1": 0.302967
     },
-    "durasi_detik": 38.5,
+    "durasi_detik": 73.1,
     "konfigurasi": {
       "latent": 16,
       "derau": 0.1,
@@ -17,7 +17,7 @@
       "pralatih": true,
       "finetune": true
     },
-    "rekon_val_mse": 0.10224486142396927,
+    "rekon_val_mse": 0.10222907364368439,
     "n_parameter": 65588
   }
 }

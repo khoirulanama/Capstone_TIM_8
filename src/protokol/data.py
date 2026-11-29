@@ -51,8 +51,10 @@ def muat():
     if MODE != "aktual":
         raise ValueError("CAPSTONE_DATA_MODE harus 'aktual' atau 'simulasi'.")
 
-    m = manifest.baca()
-    path = manifest.AKAR / m["berkas"][0]
+    # Manifest mencantumkan sumber mentah (CSV), bukan artefak jendela NPZ.
+    # Artefak ini dibuat oleh prepare_audio.py dan tidak termasuk daftar sumber.
+    manifest.baca()
+    path = manifest.AKAR / "data/rekaman_kipas_aktual.npz"
     if not path.exists():
         raise FileNotFoundError(
             f"Jendela audio aktual belum disiapkan ({path}). Jalankan "
