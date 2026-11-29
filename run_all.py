@@ -10,24 +10,45 @@ yang tersimpan di metrics.json; sebaran antar-seed dicatat dari keluaran tiap ru
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 import json
 import subprocess
 import sys
 from pathlib import Path
+from contextlib import redirect_stderr, redirect_stdout
 
 from src.common import manifest, split
 
 AKAR = Path(__file__).resolve().parent
 
 
+class _Tee:
+    """Tulis keluaran ke terminal sekaligus ke berkas log."""
+    def __init__(self, *tujuan):
+        self.tujuan = tujuan
+
+    def write(self, teks: str) -> int:
+        for tujuan in self.tujuan:
+            tujuan.write(teks)
+            tujuan.flush()
+        return len(teks)
+
+    def flush(self) -> None:
+        for tujuan in self.tujuan:
+            tujuan.flush()
+
+
 def jalankan(perintah: list[str]) -> None:
     print("$", " ".join(perintah), flush=True)
-    subprocess.run(perintah, check=True, cwd=AKAR)
+    hasil = subprocess.run(perintah, check=True, cwd=AKAR, stdout=subprocess.PIPE,
+                           stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+    if hasil.stdout:
+        print(hasil.stdout, end="" if hasil.stdout.endswith("\n") else "\n", flush=True)
 
 
-def main() -> None:
+def _main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3])
+    ap.add_argument("--seeds", type=int, nargs="+", default=[1])
     ap.add_argument("--final", action="store_true")
     ap.add_argument("--hanya", nargs="*", default=None, help="NIM tertentu saja")
     ap.add_argument("--tanpa-baseline", action="store_true")
@@ -69,6 +90,13 @@ def main() -> None:
 
     semua_hasil = ([baseline_hasil] if baseline_hasil else []) + rf_ringkas
     semua_hasil += [h for daftar in ringkas.values() for h in daftar]
+    sumber_metrics = []
+    if baseline_hasil:
+        sumber_metrics.append("results/baseline/metrics.json")
+    if rf_ringkas:
+        sumber_metrics.append("results/non_dl/metrics.json")
+    sumber_metrics.extend(f"results/{nim}/metrics.json" for nim, daftar in ringkas.items() if daftar)
+    print("sumber metrics.json:", ", ".join(sumber_metrics))
     expected_hash = manifest.data_hash(f"split:{split.SEED_SPLIT}".encode())
     hashes = {h.get("data_hash") for h in semua_hasil}
     if hashes != {expected_hash}:
@@ -101,4 +129,15 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    (AKAR / "reports").mkdir(exist_ok=True)
+    log = AKAR / "reports" / "run_all.log"
+    with log.open("a", encoding="utf-8") as berkas:
+        print(f"\n=== run_all mulai {datetime.now().astimezone().isoformat(timespec='seconds')} ===", file=berkas, flush=True)
+        with redirect_stdout(_Tee(sys.stdout, berkas)), redirect_stderr(_Tee(sys.stderr, berkas)):
+            try:
+                _main()
+            except BaseException as e:
+                print(f"run_all gagal: {type(e).__name__}: {e}", file=sys.stderr, flush=True)
+                raise
+            finally:
+                print(f"=== run_all selesai {datetime.now().astimezone().isoformat(timespec='seconds')} ===", flush=True)

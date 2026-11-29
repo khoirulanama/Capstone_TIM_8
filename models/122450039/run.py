@@ -1,8 +1,8 @@
 
-"""CNN 2D untuk klasifikasi beban kipas dari jendela audio aktual.
+"""CNN 2D untuk klasifikasi beban kipas dari jendela IMU aktual.
 
-Audio mono 1 detik (400 Hz, 400 sampel) diubah menjadi log-spektrogram STFT
-65 x 9. CNN kecil mempelajari pola frekuensi dan perubahan antar-frame.
+Setiap kanal IMU 1 detik (400 Hz, 400 sampel) diubah menjadi log-spektrogram
+STFT 65 x 9; CNN mempelajari pola frekuensi dan perubahan antar-frame.
 
 Penggunaan:
     python models/122450039/run.py --seed 1
@@ -32,7 +32,7 @@ JALUR = "cnn"                                   # cnn | tl | rnn | trf | ae
 
 
 class ConvNetAudio(nn.Module):
-    """CNN ringkas untuk log-spektrogram [batch, 1, 65 frekuensi, 9 waktu]."""
+    """CNN ringkas untuk log-spektrogram [batch, kanal, 65 frekuensi, 9 waktu]."""
     def __init__(self, num_classes: int = 4, in_channels: int = 1):
         super().__init__()
         self.features = nn.Sequential(
@@ -65,10 +65,16 @@ class ConvNetAudio(nn.Module):
 
 def log_spektrogram(x: torch.Tensor) -> torch.Tensor:
     """STFT magnitudo log; n_fft=128 memberi resolusi 3.125 Hz pada 400 Hz."""
+    bentuk = x.shape
+    if x.ndim == 3:  # STFT menerima [batch, sampel]; proses tiap kanal IMU terpisah.
+        x = x.reshape(-1, bentuk[-1])
     stft = torch.stft(x, n_fft=128, hop_length=32, win_length=128,
                       window=torch.hann_window(128, device=x.device),
                       center=False, return_complex=True)
-    return torch.log1p(stft.abs())
+    hasil = torch.log1p(stft.abs())
+    if len(bentuk) == 3:
+        hasil = hasil.reshape(bentuk[0], bentuk[1], *hasil.shape[-2:])
+    return hasil
 
 
 def latih_dan_prediksi(seed: int, final: bool) -> tuple[np.ndarray, np.ndarray | None]:
@@ -79,6 +85,16 @@ def latih_dan_prediksi(seed: int, final: bool) -> tuple[np.ndarray, np.ndarray |
     # Muat data sesuai protokol tim
     Xtr, ytr, Xva, yva, Xte, yte = data.muat()
 
+    for nama, X, y in (("train", Xtr, ytr), ("val", Xva, yva), ("test", Xte, yte)):
+        if X is None:
+            continue
+        bentuk = np.asarray(X).shape
+        if not (len(bentuk) == 2 and bentuk[1] == 400) and not (
+            len(bentuk) == 3 and bentuk[1:] == (6, 400)
+        ):
+            raise ValueError(f"{nama}: input harus [N, 400] atau [N, 6, 400], didapat {bentuk}")
+        print(f"[data] {nama}: X={np.asarray(X).shape} y={np.asarray(y).shape}")
+
     # Fitur STFT dihitung per jendela; statistik normalisasi hanya dari train.
     Xtr_t = torch.from_numpy(np.asarray(Xtr, dtype=np.float32))
     Xva_t = torch.from_numpy(np.asarray(Xva, dtype=np.float32))
@@ -86,10 +102,15 @@ def latih_dan_prediksi(seed: int, final: bool) -> tuple[np.ndarray, np.ndarray |
     Ftr = log_spektrogram(Xtr_t)
     Fva = log_spektrogram(Xva_t)
     Fte = log_spektrogram(Xte_t) if Xte_t is not None else None
+    if Ftr.ndim == 3:  # audio mono [N, 400] -> satu kanal spektrum
+        Ftr, Fva = Ftr.unsqueeze(1), Fva.unsqueeze(1)
+        if Fte is not None:
+            Fte = Fte.unsqueeze(1)
+    print(f"[model] log-STFT={list(Ftr.shape)} -> CNN input=[N, kanal, 65, 9] -> logits=[N, 4]")
     mean_tr, std_tr = Ftr.mean(), Ftr.std().clamp_min(1e-6)
-    X_train_tensor = ((Ftr - mean_tr) / std_tr).unsqueeze(1)
+    X_train_tensor = (Ftr - mean_tr) / std_tr
     y_train_tensor = torch.tensor(ytr, dtype=torch.long)
-    X_val_tensor = ((Fva - mean_tr) / std_tr).unsqueeze(1)
+    X_val_tensor = (Fva - mean_tr) / std_tr
 
     # Dataset & Dataloader
     batch_size = 64
@@ -97,7 +118,7 @@ def latih_dan_prediksi(seed: int, final: bool) -> tuple[np.ndarray, np.ndarray |
     train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True)
 
     device = torch.device("cpu")
-    model = ConvNetAudio(num_classes=4, in_channels=1).to(device)
+    model = ConvNetAudio(num_classes=4, in_channels=Ftr.shape[1]).to(device)
     criterion = nn.CrossEntropyLoss()
     optimizer = optim.AdamW(model.parameters(), lr=0.001, weight_decay=1e-3)
 
@@ -143,7 +164,7 @@ def latih_dan_prediksi(seed: int, final: bool) -> tuple[np.ndarray, np.ndarray |
 
         pred_test = None
         if final and Fte is not None:
-            X_test_tensor = ((Fte - mean_tr) / std_tr).unsqueeze(1).to(device)
+            X_test_tensor = ((Fte - mean_tr) / std_tr).to(device)
             logits_test = model(X_test_tensor)
             pred_test = logits_test.argmax(dim=1).cpu().numpy()
 

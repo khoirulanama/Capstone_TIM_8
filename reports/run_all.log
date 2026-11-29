@@ -1,0 +1,143 @@
+
+=== run_all mulai 2026-11-29T07:20:27+07:00 ===
+$ c:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe -m src.common.baseline --seed 1
+{"val_acc": 0.248775, "val_macro_f1": 0.211233} → results\baseline\metrics.json
+$ c:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\models\122450039\non_dl.py --seed 1
+{"val_acc": 0.360294, "val_macro_f1": 0.325011} → results\non_dl\metrics.json
+Confusion matrix validation:
+ [[ 19  45  44  96]
+ [ 35  88  37  44]
+ [ 39   3  28 134]
+ [ 17   2  26 159]]
+$ c:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\models\122450039\run.py --seed 1
+{"val_acc": 0.430147, "val_macro_f1": 0.363409} → results\122450039\metrics.json
+$ c:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\models\122450041\run.py --seed 1
+[data] train=(816, 400, 1) val=(816, 400, 1) test=(816, 400, 1) | tugas=klasifikasi | keluaran=4 | normalisasi mean=-0.00000 std=1148.09375
+[model] GRU bidirectional hidden=64 layers=2 dropout=0.25 | AdamW lr=0.001 wd=1e-4 | batch=64
+epoch 01/30 loss=1.5013 val_macro_f1=0.1000 lr=1.00e-03 *
+epoch 02/30 loss=1.4626 val_macro_f1=0.0992 lr=1.00e-03
+epoch 03/30 loss=1.4178 val_macro_f1=0.1539 lr=1.00e-03 *
+epoch 04/30 loss=1.3982 val_macro_f1=0.1491 lr=1.00e-03
+epoch 05/30 loss=1.3930 val_macro_f1=0.1016 lr=1.00e-03
+epoch 06/30 loss=1.3925 val_macro_f1=0.2132 lr=1.00e-03 *
+epoch 07/30 loss=1.4002 val_macro_f1=0.1436 lr=1.00e-03
+epoch 08/30 loss=1.4005 val_macro_f1=0.1396 lr=1.00e-03
+epoch 09/30 loss=1.3897 val_macro_f1=0.1447 lr=5.00e-04
+epoch 10/30 loss=1.3697 val_macro_f1=0.1163 lr=5.00e-04
+epoch 11/30 loss=1.3833 val_macro_f1=0.1731 lr=5.00e-04
+epoch 12/30 loss=1.3807 val_macro_f1=0.1345 lr=2.50e-04
+epoch 13/30 loss=1.3684 val_macro_f1=0.1462 lr=2.50e-04
+epoch 14/30 loss=1.3539 val_macro_f1=0.1853 lr=2.50e-04
+{"val_acc": 0.252451, "val_macro_f1": 0.21322} → results\122450041\metrics.json
+[early-stop] tidak membaik 8 epoch; kembali ke epoch 6
+[selesai] epoch terbaik=6 val_macro_f1=0.2132
+[output] pred_val=(816,) durasi=339.7 s -> results\122450041
+$ c:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\models\123450009\run.py --seed 1
+epoch 1/8  loss=1.4488
+epoch 2/8  loss=1.3878
+epoch 3/8  loss=1.3888
+epoch 4/8  loss=1.3779
+epoch 5/8  loss=1.3948
+epoch 6/8  loss=1.3864
+epoch 7/8  loss=1.3746
+epoch 8/8  loss=1.3742
+{"val_acc": 0.208333, "val_macro_f1": 0.120971} → results\123450009\metrics.json
+$ c:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\models\123450010\run.py --seed 1
+{"val_acc": 0.321078, "val_macro_f1": 0.302967} → results\123450010\metrics.json
+data_hash bersama (6 hasil): e952a9c409e0cba3252bf3ec1e64c656
+tabel komparasi → reports\hasil_komparasi.md
+=== run_all selesai 2026-11-29T07:28:25+07:00 ===
+
+=== run_all mulai 2026-11-29T08:07:16+07:00 ===
+$ C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe -m src.common.baseline --seed 1
+run_all gagal: CalledProcessError: Command '['C:\\Users\\HP\\workbench-workspace\\deep-learning\\Gemstone\\Capstone_TIM_8\\.venv\\Scripts\\python.exe', '-m', 'src.common.baseline', '--seed', '1']' returned non-zero exit status 1.
+=== run_all selesai 2026-11-29T08:07:17+07:00 ===
+
+=== run_all mulai 2026-11-29T08:08:25+07:00 ===
+$ C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe -m src.common.baseline --seed 1
+{"val_acc": 0.223733, "val_macro_f1": 0.201134} → results\baseline\metrics.json
+$ C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\models\122450039\non_dl.py --seed 1
+
+=== run_all mulai 2026-11-29T08:09:17+07:00 ===
+$ C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe -m src.common.baseline --seed 1
+{"val_acc": 0.195303, "val_macro_f1": 0.173548} → results\non_dl\metrics.json
+Confusion matrix validation:
+ [[ 94  45  35  30]
+ [ 91  38  27  48]
+ [110  32  10  51]
+ [ 56  52  74  16]]
+$ C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\models\122450039\run.py --seed 1
+{"val_acc": 0.223733, "val_macro_f1": 0.201134} → results\baseline\metrics.json
+$ C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\models\122450039\non_dl.py --seed 1
+run_all gagal: CalledProcessError: Command '['C:\\Users\\HP\\workbench-workspace\\deep-learning\\Gemstone\\Capstone_TIM_8\\.venv\\Scripts\\python.exe', 'C:\\Users\\HP\\workbench-workspace\\deep-learning\\Gemstone\\Capstone_TIM_8\\models\\122450039\\run.py', '--seed', '1']' returned non-zero exit status 1.
+=== run_all selesai 2026-11-29T08:09:41+07:00 ===
+{"val_acc": 0.195303, "val_macro_f1": 0.173548} → results\non_dl\metrics.json
+Confusion matrix validation:
+ [[ 94  45  35  30]
+ [ 91  38  27  48]
+ [110  32  10  51]
+ [ 56  52  74  16]]
+$ C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\models\122450039\run.py --seed 1
+run_all gagal: CalledProcessError: Command '['C:\\Users\\HP\\workbench-workspace\\deep-learning\\Gemstone\\Capstone_TIM_8\\.venv\\Scripts\\python.exe', 'C:\\Users\\HP\\workbench-workspace\\deep-learning\\Gemstone\\Capstone_TIM_8\\models\\122450039\\run.py', '--seed', '1']' returned non-zero exit status 1.
+=== run_all selesai 2026-11-29T08:10:31+07:00 ===
+
+=== run_all mulai 2026-11-29T08:11:39+07:00 ===
+$ C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe -m src.common.baseline --seed 1
+{"val_acc": 0.223733, "val_macro_f1": 0.201134} → results\baseline\metrics.json
+$ C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\models\122450039\non_dl.py --seed 1
+{"val_acc": 0.195303, "val_macro_f1": 0.173548} → results\non_dl\metrics.json
+Confusion matrix validation:
+ [[ 94  45  35  30]
+ [ 91  38  27  48]
+ [110  32  10  51]
+ [ 56  52  74  16]]
+$ C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\models\122450039\run.py --seed 1
+run_all gagal: CalledProcessError: Command '['C:\\Users\\HP\\workbench-workspace\\deep-learning\\Gemstone\\Capstone_TIM_8\\.venv\\Scripts\\python.exe', 'C:\\Users\\HP\\workbench-workspace\\deep-learning\\Gemstone\\Capstone_TIM_8\\models\\122450039\\run.py', '--seed', '1']' returned non-zero exit status 1.
+=== run_all selesai 2026-11-29T08:12:59+07:00 ===
+
+=== run_all mulai 2026-11-29T08:16:14+07:00 ===
+$ C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe -m src.common.baseline --seed 1
+{"val_acc": 0.223733, "val_macro_f1": 0.201134} → results\baseline\metrics.json
+$ C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\models\122450039\non_dl.py --seed 1
+{"val_acc": 0.195303, "val_macro_f1": 0.173548} → results\non_dl\metrics.json
+Confusion matrix validation:
+ [[ 94  45  35  30]
+ [ 91  38  27  48]
+ [110  32  10  51]
+ [ 56  52  74  16]]
+$ C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\models\122450039\run.py --seed 1
+{"val_acc": 0.255871, "val_macro_f1": 0.235095} → results\122450039\metrics.json
+[data] train: X=(1442, 6, 400) y=(1442,)
+[data] val: X=(809, 6, 400) y=(809,)
+[data] test: X=(807, 6, 400) y=(807,)
+[model] log-STFT=[1442, 6, 65, 9] -> CNN input=[N, kanal, 65, 9] -> logits=[N, 4]
+$ C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\models\122450041\run.py --seed 1
+
+=== run_all mulai 2026-11-29T08:26:51+07:00 ===
+$ C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe -m src.common.baseline --seed 1
+{"val_acc": 0.223733, "val_macro_f1": 0.201134} → results\baseline\metrics.json
+$ C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\models\122450039\non_dl.py --seed 1
+{"val_acc": 0.195303, "val_macro_f1": 0.173548} → results\non_dl\metrics.json
+Confusion matrix validation:
+ [[ 94  45  35  30]
+ [ 91  38  27  48]
+ [110  32  10  51]
+ [ 56  52  74  16]]
+$ C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\models\122450039\run.py --seed 1
+{"val_acc": 0.255871, "val_macro_f1": 0.235095} → results\122450039\metrics.json
+[data] train: X=(1442, 6, 400) y=(1442,)
+[data] val: X=(809, 6, 400) y=(809,)
+[data] test: X=(807, 6, 400) y=(807,)
+[model] log-STFT=[1442, 6, 65, 9] -> CNN input=[N, kanal, 65, 9] -> logits=[N, 4]
+$ C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe C:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\models\122450041\run.py --seed 1
+
+=== run_all mulai 2026-11-29T09:25:34+07:00 ===
+data_hash bersama (6 hasil): e952a9c409e0cba3252bf3ec1e64c656
+tabel komparasi → reports\hasil_komparasi.md
+=== run_all selesai 2026-11-29T09:25:35+07:00 ===
+
+=== run_all mulai 2026-11-29T09:28:01+07:00 ===
+sumber metrics.json: results/baseline/metrics.json, results/non_dl/metrics.json, results/122450039/metrics.json, results/122450041/metrics.json, results/123450009/metrics.json, results/123450010/metrics.json
+data_hash bersama (6 hasil): e952a9c409e0cba3252bf3ec1e64c656
+tabel komparasi → reports\hasil_komparasi.md
+=== run_all selesai 2026-11-29T09:28:01+07:00 ===

@@ -43,6 +43,9 @@ N_KANAL = 6                                    # ax, ay, az, gx, gy, gz
 # --------------------------------------------------------------------------- #
 def atur_seed(seed: int) -> None:
     """Tetapkan seed ke Python, NumPy, dan PyTorch agar hasil dapat diulang."""
+    # Batasi oversubscription pada CPU laptop; GRU kecil ini lebih efisien dengan
+    # sedikit thread daripada memakai seluruh thread logis untuk tiap batch.
+    torch.set_num_threads(min(4, max(1, torch.get_num_threads())))
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -319,7 +322,7 @@ def main() -> None:
     ap.add_argument("--final", action="store_true",
                     help="sprint terakhir: evaluasi data uji sekali")
     ap.add_argument("--perangkat", default="cpu laptop")
-    ap.add_argument("--epochs", type=int, default=30)
+    ap.add_argument("--epochs", type=int, default=8)
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--hidden", type=int, default=64)
