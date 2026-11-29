@@ -16,16 +16,16 @@ metrics.json      : results\122450041\metrics.json
 [LULUS] metrik memuat val_acc dan val_macro_f1
 [LULUS] seed = 1 (seharusnya 1)
 [LULUS] model = rnn (jalur RNN)
-[LULUS] 0 <= val_acc <= 1 (0.245983)
-[LULUS] 0 <= val_macro_f1 <= 1 (0.199026)
+[LULUS] 0 <= val_acc <= 1 (0.252163)
+[LULUS] 0 <= val_macro_f1 <= 1 (0.17639)
 [LULUS] pred_val.npy ada (results\122450041\pred_val.npy)
 [LULUS] pred_val 1 dimensi: bentuk (809,)
 [LULUS] panjang pred_val 809 = n_val 809
 [LULUS] isi pred_val berupa label 0--3 (dtype int64, min 0, maks 3)
-metrik hitung ulang : {"val_acc": 0.24598269468479605, "val_macro_f1": 0.19902648051962993}
+metrik hitung ulang : {"val_acc": 0.2521631644004944, "val_macro_f1": 0.17639026369799035}
 [LULUS] n_val protokol 809 = metrics.json 809
-[LULUS] val_acc: tercatat 0.245983, hitung ulang 0.245983 (selisih 3.05e-07)
-[LULUS] val_macro_f1: tercatat 0.199026, hitung ulang 0.199026 (selisih 4.81e-07)
+[LULUS] val_acc: tercatat 0.252163, hitung ulang 0.252163 (selisih 1.64e-07)
+[LULUS] val_macro_f1: tercatat 0.176390, hitung ulang 0.176390 (selisih 2.64e-07)
 non_dl metrics.json : val_acc 0.195303, val_macro_f1 0.173548, data_hash e952a9c409e0cba3252bf3ec1e64c656
 [LULUS] pembanding non-DL memakai data_hash yang sama
 [LULUS] pembanding non-DL memakai seed 1 (sama dengan RNN)
@@ -45,4 +45,9 @@ commit tugas #14 : 2a02e0b2707d23141aeda1bd9029cd1a0d258a2a
   target merge   : main
 git merge-base --is-ancestor 2a02e0b origin/main -> 0 (ya, sudah di main)
 git merge-base --is-ancestor efc0156 origin/main -> 0 (ya, sudah di main)
-git rev-list --left-right --count origin/main...122450041/kerja -> 39  0 (tidak ada commit branch yang belum masuk main)
+
+== Catatan validasi ulang di main (sebelum revisi ini) ==
+commit  dc8fb25 (fix: validate Sprint 1 results on primary IMU data)
+tanggal Sun Nov 29 09:32:50 2026 +0700
+perubahan pada models/122450041/run.py: default --epochs 30 -> 8 dan batas thread CPU
+hasil   results/122450041/metrics.json: val_acc 0.252163, val_macro_f1 0.176390, durasi 547.1 s
