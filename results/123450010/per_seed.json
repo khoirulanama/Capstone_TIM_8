@@ -1,17 +1,10 @@
 {
   "1": {
     "metrik": {
-<<<<<<< HEAD
-      "val_acc": 0.321078,
-      "val_macro_f1": 0.302967
+      "val_acc": 0.262052,
+      "val_macro_f1": 0.200338
     },
-    "durasi_detik": 73.1,
-=======
-      "val_acc": 0.273177,
-      "val_macro_f1": 0.192088
-    },
-    "durasi_detik": 132.5,
->>>>>>> origin/main
+    "durasi_detik": 170.3,
     "konfigurasi": {
       "latent": 16,
       "derau": 0.1,
@@ -24,12 +17,7 @@
       "pralatih": true,
       "finetune": true
     },
-<<<<<<< HEAD
-    "rekon_val_mse": 0.10222907364368439,
-    "n_parameter": 65588
-=======
-    "rekon_val_mse": 0.16195251047611237,
+    "rekon_val_mse": 0.16160009801387787,
     "n_parameter": 66148
->>>>>>> origin/main
   }
 }
