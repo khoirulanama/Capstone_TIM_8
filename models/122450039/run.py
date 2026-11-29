@@ -79,6 +79,13 @@ def latih_dan_prediksi(seed: int, final: bool) -> tuple[np.ndarray, np.ndarray |
     # Muat data sesuai protokol tim
     Xtr, ytr, Xva, yva, Xte, yte = data.muat()
 
+    for nama, X, y in (("train", Xtr, ytr), ("val", Xva, yva), ("test", Xte, yte)):
+        if X is None:
+            continue
+        if np.asarray(X).ndim != 2 or np.asarray(X).shape[1] != 400:
+            raise ValueError(f"{nama}: input harus [N, 400] (400 Hz x 1 detik), didapat {np.asarray(X).shape}")
+        print(f"[data] {nama}: X={np.asarray(X).shape} y={np.asarray(y).shape}")
+
     # Fitur STFT dihitung per jendela; statistik normalisasi hanya dari train.
     Xtr_t = torch.from_numpy(np.asarray(Xtr, dtype=np.float32))
     Xva_t = torch.from_numpy(np.asarray(Xva, dtype=np.float32))
@@ -86,6 +93,7 @@ def latih_dan_prediksi(seed: int, final: bool) -> tuple[np.ndarray, np.ndarray |
     Ftr = log_spektrogram(Xtr_t)
     Fva = log_spektrogram(Xva_t)
     Fte = log_spektrogram(Xte_t) if Xte_t is not None else None
+    print(f"[model] waveform=[N, 400] -> log-STFT=[N, 65, 9] -> CNN input=[N, 1, 65, 9] -> logits=[N, 4]")
     mean_tr, std_tr = Ftr.mean(), Ftr.std().clamp_min(1e-6)
     X_train_tensor = ((Ftr - mean_tr) / std_tr).unsqueeze(1)
     y_train_tensor = torch.tensor(ytr, dtype=torch.long)
