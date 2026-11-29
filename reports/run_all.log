@@ -1,0 +1,3 @@
+
+=== run_all mulai 2026-11-29T07:20:27+07:00 ===
+$ c:\Users\HP\workbench-workspace\deep-learning\Gemstone\Capstone_TIM_8\.venv\Scripts\python.exe -m src.common.baseline --seed 1
