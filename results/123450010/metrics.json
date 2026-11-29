@@ -1,7 +1,12 @@
 {
   "metrik": {
+<<<<<<< HEAD
+    "val_acc": 0.321078,
+    "val_macro_f1": 0.302967
+=======
     "val_acc": 0.273177,
     "val_macro_f1": 0.192088
+>>>>>>> origin/main
   },
   "seed": 1,
   "data_hash": "e952a9c409e0cba3252bf3ec1e64c656",
@@ -9,5 +14,9 @@
   "model": "ae",
   "n_val": 809,
   "n_test": 0,
+<<<<<<< HEAD
+  "durasi_detik": 73.1
+=======
   "durasi_detik": 136.6
+>>>>>>> origin/main
 }
