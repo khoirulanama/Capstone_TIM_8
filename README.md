@@ -63,6 +63,25 @@ perubahan hanya lewat *pull request* yang disetujui pembimbing.
    ditekan di aplikasi DSWorkbench.
 3. Perintah reproduksi tim (dinilai pada sprint terakhir): `python run_all.py`.
 
+## Reproduksi Tim 8 (klasifikasi 0–3 mur dari IMU MPU6050)
+
+Data tidak di-commit. Letakkan arsip sesi di `data/` (lihat `data/MANIFEST.json` dan `data/CATATAN-SESI.md`), lalu dari akar repo:
+
+```bash
+pip install -r requirements.txt
+py -m src.common.baseline --seed 2026
+py models/122450039/run.py --seed 1    # CNN
+py models/122450041/run.py --seed 1    # RNN
+py models/123450009/run.py --seed 1    # Transformer
+py models/123450010/run.py --seed 1    # Autoencoder
+py sprint/sprint-1/periksa_metrics_semua_123450010.py   # validitas metrics.json semua jalur
+py run_all.py                           # semua model + tabel komparasi
+```
+
+`data_hash` yang benar untuk tim: `e952a9c409e0cba3252bf3ec1e64c656`.
+
+Perintah memakai `py` (Windows); di Linux/macOS ganti dengan `python`. Contoh ini memakai seed 1; hasil akhir memakai seed 1, 2, 3 (lihat bagian Sprint 1).
+
 ## Yang dibakukan untuk semua tim
 
 - Split latih/validasi beku dari data latih dengan seed 2026 (`src/common/split.py`); data uji

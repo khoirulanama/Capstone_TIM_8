@@ -90,6 +90,13 @@ def _main() -> None:
 
     semua_hasil = ([baseline_hasil] if baseline_hasil else []) + rf_ringkas
     semua_hasil += [h for daftar in ringkas.values() for h in daftar]
+    sumber_metrics = []
+    if baseline_hasil:
+        sumber_metrics.append("results/baseline/metrics.json")
+    if rf_ringkas:
+        sumber_metrics.append("results/non_dl/metrics.json")
+    sumber_metrics.extend(f"results/{nim}/metrics.json" for nim, daftar in ringkas.items() if daftar)
+    print("sumber metrics.json:", ", ".join(sumber_metrics))
     expected_hash = manifest.data_hash(f"split:{split.SEED_SPLIT}".encode())
     hashes = {h.get("data_hash") for h in semua_hasil}
     if hashes != {expected_hash}:
