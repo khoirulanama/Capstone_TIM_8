@@ -3,7 +3,7 @@
 
 Audio mono 1 detik (400 Hz, 400 sampel) diubah menjadi log-spektrogram STFT
 65 x 9. CNN kecil mempelajari pola frekuensi dan perubahan antar-frame.
-
+#
 Penggunaan:
     python models/122450039/run.py --seed 1
     python models/122450039/run.py --seed 1 --final
