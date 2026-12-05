@@ -59,11 +59,12 @@ def main() -> None:
     pred_test = clf.predict(fitur(Xte)).astype(np.int64) if a.final and Xte is not None and len(Xte) > 0 else None
     durasi = time.time() - t0
 
-    out = AKAR / "results" / NIM
+    out = AKAR / "results" / f"{NIM}_rf"
     out.mkdir(parents=True, exist_ok=True)
     np.save(out / "pred_val.npy", pred_val)
     perintah = [sys.executable, "-m", "src.common.evaluate", "--nim", NIM, "--model", "rf",
                 "--seed", str(a.seed), "--pred-val", str(out / "pred_val.npy"),
+                "--out", str(out / "metrics.json"),
                 "--durasi", f"{durasi:.1f}", "--perangkat", a.perangkat]
     if pred_test is not None:
         np.save(out / "pred_test.npy", pred_test)

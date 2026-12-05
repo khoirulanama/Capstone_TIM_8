@@ -141,3 +141,9 @@ sumber metrics.json: results/baseline/metrics.json, results/non_dl/metrics.json,
 data_hash bersama (6 hasil): e952a9c409e0cba3252bf3ec1e64c656
 tabel komparasi → reports\hasil_komparasi.md
 === run_all selesai 2026-11-29T09:28:01+07:00 ===
+
+=== run_all mulai 2026-12-04T16:21:04+07:00 ===
+sumber metrics.json: results/baseline/metrics.json, results/non_dl/metrics.json, results/122450039/metrics.json, results/122450041/metrics.json, results/123450009/metrics.json, results/123450010/metrics.json
+data_hash bersama (6 hasil): e952a9c409e0cba3252bf3ec1e64c656
+tabel komparasi → reports\hasil_komparasi.md
+=== run_all selesai 2026-12-04T16:21:05+07:00 ===

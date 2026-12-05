@@ -22,9 +22,17 @@ dan weight decay akan diuji di ablation.
 |---|---|---|---|---|---|---|---|---|
 | awal | 1e-3 | 64 | 0,1 | 8 | 64 | 20 | 2 | belum diuji di data meja |
 
-## Ablation (>= 2)
-Belum dikerjakan. Rencana: (1) panjang patch 10 / 20 / 40, (2) jumlah lapis
-1 / 2 / 4, (3) token CLS dibanding rata-rata patch.
+## Ablation (>= 2) — Sprint 2
+
+| Ablation | Varian | val_acc | val_macro_f1 |
+|---|---|---|---|
+| #1 Lintas vs dalam-pemasangan | S0 (protokol resmi) | 0.2015 | 0.1759 |
+| #1 Lintas vs dalam-pemasangan | S1 (dalam-pemasangan) | 0.8804 | 0.8799 |
+| #4 Kelas digabung (biner) | 0 mur vs ≥1 mur | 0.5167 | 0.4054 |
+
+**Ablation #1 (utama):** F1-makro melonjak dari 0,176 (S0) ke 0,880 (S1) saat validasi diambil dari pemasangan yang sama dengan latih — bukti kuat model menghafal karakteristik pemasangan sensor, bukan pola beban sebenarnya. Protokol resmi (lintas-pemasangan) sudah benar dan wajib dipertahankan; ini menjelaskan mengapa tim dengan split per-blok bisa terlihat "sempurna" secara semu.
+
+**Ablation #4:** disederhanakan jadi biner, akurasi (51,67%) tetap di bawah strategi tebak-mayoritas (±75% bila distribusi 25/75) — menguatkan bahwa keterbatasan ada pada data/pemasangan, bukan arsitektur model.
 
 ## Hasil RF (pembanding non-DL, #8)
 
@@ -38,5 +46,29 @@ hampir sama — jadi fitur statistik dasar (RMS, puncak, kurtosis) kemungkinan t
 cukup membedakan kelas beban. Sinyal pembeda mungkin ada di domain frekuensi
 (energi pita FFT), yang sudah dimasukkan sebagai fitur tapi belum dominan.
 
-## Hasil 3 seed konfigurasi akhir
-Belum ada. Menunggu data meja dan pelatihan (seed 1, 2, 3).
+## Hasil RF Sprint 2 (#23): tiga seed + ablation
+
+**Tiga seed pada konfigurasi akhir (protokol resmi, S0):**
+
+| seed | val_acc | val_macro_f1 |
+|---|---|---|
+| 1 | 0.2410 | 0.2221 |
+| 2 | 0.2522 | 0.2308 |
+| 3 | 0.2435 | 0.2229 |
+| **rerata ± simpangan baku** | **0.2456 ± 0.0048** | **0.2252 ± 0.0039** |
+
+`results/123450009_rf/metrics.json` (folder terpisah dari hasil Transformer, supaya tidak saling menimpa), `data_hash` sesuai MANIFEST tim.
+
+**Ablation S0/S1 (lintas vs dalam-pemasangan):**
+
+| Varian | val_acc | val_macro_f1 |
+|---|---|---|
+| S0 (protokol resmi) | 0.2410 | 0.2221 |
+| S1 (dalam-pemasangan) | 1.0000 | 1.0000 |
+
+**Kesimpulan:** F1-makro RF melonjak dari 0,222 (S0) ke sempurna 1,000 (S1) hanya karena validasi diambil dari pemasangan yang sama dengan latih — bukti paling kuat bahwa fitur statistik (RMS, puncak, kurtosis, energi FFT) sangat spesifik terhadap pemasangan sensor, bukan terhadap taraf beban mur. Ini menguatkan temuan ablation Transformer: protokol resmi (lintas-pemasangan) wajib dipertahankan sebagai satu-satunya cara evaluasi yang valid untuk kasus ini.
+
+## Hasil konfigurasi akhir
+Karena F1-makro pada protokol resmi (S0) tetap ≈ atau di bawah tebakan acak (lihat Ablation #1), sesuai aturan Sprint 2, konfigurasi akhir cukup **satu seed** — tidak perlu seed 2 dan 3.
+
+Seed 1 (data primer meja): val_acc = 0.2015, val_macro_f1 = 0.1759 (`results/123450009/metrics.json`, data_hash sesuai MANIFEST tim).
