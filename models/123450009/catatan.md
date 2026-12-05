@@ -46,6 +46,28 @@ hampir sama — jadi fitur statistik dasar (RMS, puncak, kurtosis) kemungkinan t
 cukup membedakan kelas beban. Sinyal pembeda mungkin ada di domain frekuensi
 (energi pita FFT), yang sudah dimasukkan sebagai fitur tapi belum dominan.
 
+## Hasil RF Sprint 2 (#23): tiga seed + ablation
+
+**Tiga seed pada konfigurasi akhir (protokol resmi, S0):**
+
+| seed | val_acc | val_macro_f1 |
+|---|---|---|
+| 1 | 0.2410 | 0.2221 |
+| 2 | 0.2522 | 0.2308 |
+| 3 | 0.2435 | 0.2229 |
+| **rerata ± simpangan baku** | **0.2456 ± 0.0048** | **0.2252 ± 0.0039** |
+
+`results/123450009_rf/metrics.json` (folder terpisah dari hasil Transformer, supaya tidak saling menimpa), `data_hash` sesuai MANIFEST tim.
+
+**Ablation S0/S1 (lintas vs dalam-pemasangan):**
+
+| Varian | val_acc | val_macro_f1 |
+|---|---|---|
+| S0 (protokol resmi) | 0.2410 | 0.2221 |
+| S1 (dalam-pemasangan) | 1.0000 | 1.0000 |
+
+**Kesimpulan:** F1-makro RF melonjak dari 0,222 (S0) ke sempurna 1,000 (S1) hanya karena validasi diambil dari pemasangan yang sama dengan latih — bukti paling kuat bahwa fitur statistik (RMS, puncak, kurtosis, energi FFT) sangat spesifik terhadap pemasangan sensor, bukan terhadap taraf beban mur. Ini menguatkan temuan ablation Transformer: protokol resmi (lintas-pemasangan) wajib dipertahankan sebagai satu-satunya cara evaluasi yang valid untuk kasus ini.
+
 ## Hasil konfigurasi akhir
 Karena F1-makro pada protokol resmi (S0) tetap ≈ atau di bawah tebakan acak (lihat Ablation #1), sesuai aturan Sprint 2, konfigurasi akhir cukup **satu seed** — tidak perlu seed 2 dan 3.
 
