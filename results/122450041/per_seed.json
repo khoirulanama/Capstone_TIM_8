@@ -1,0 +1,56 @@
+{
+  "1": {
+    "metrik": {
+      "val_acc": 0.252163,
+      "val_macro_f1": 0.17639
+    },
+    "durasi_detik": 355.1,
+    "konfigurasi": {
+      "hidden": 64,
+      "layers": 2,
+      "dropout": 0.25,
+      "lr": 0.001,
+      "batch_size": 64,
+      "epochs": 8,
+      "patience": 8,
+      "augmentasi": true,
+      "bobot_kelas": true
+    }
+  },
+  "2": {
+    "metrik": {
+      "val_acc": 0.263288,
+      "val_macro_f1": 0.172204
+    },
+    "durasi_detik": 355.9,
+    "konfigurasi": {
+      "hidden": 64,
+      "layers": 2,
+      "dropout": 0.25,
+      "lr": 0.001,
+      "batch_size": 64,
+      "epochs": 8,
+      "patience": 8,
+      "augmentasi": true,
+      "bobot_kelas": true
+    }
+  },
+  "3": {
+    "metrik": {
+      "val_acc": 0.191595,
+      "val_macro_f1": 0.163505
+    },
+    "durasi_detik": 339.4,
+    "konfigurasi": {
+      "hidden": 64,
+      "layers": 2,
+      "dropout": 0.25,
+      "lr": 0.001,
+      "batch_size": 64,
+      "epochs": 8,
+      "patience": 8,
+      "augmentasi": true,
+      "bobot_kelas": true
+    }
+  }
+}

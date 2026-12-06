@@ -35,26 +35,90 @@ Jalur: **RNN (GRU dua arah)**. Masukan protokol terbaru: IMU 6 kanal
 
 ## Pencarian hyperparameter (tabel)
 
-Sprint 1 memakai konfigurasi awal (belum disetel) agar jalur hidup pada data primer.
-Penyetelan pada validasi lipatan 0 dijadwalkan Sprint 2.
+Sprint 1 memakai konfigurasi awal agar jalur hidup pada data primer. Sprint 2
+mempertahankan A1 karena ablation menunjukkan masalah utamanya bukan
+hyperparameter, melainkan pemisahan data (lihat di bawah); konfigurasi lain
+tidak dibuktikan lebih baik pada protokol lintas-pemasangan.
 
 | Konfigurasi | hidden | layers | dropout | lr | batch | Val macro-F1 | Catatan |
 |---|---:|---:|---:|---:|---:|---:|---|
-| A1 (dipakai Sprint 1) | 64 | 2 | 0.25 | 1e-3 | 64 | 0.1764 | seed 1, data primer, `--epochs 8` |
-| A2 | — | — | — | — | — | — | Sprint 2 |
-| A3 | — | — | — | — | — | — | Sprint 2 |
+| A1 (dipakai Sprint 1 & final) | 64 | 2 | 0.25 | 1e-3 | 64 | 0.1764 | seed 1, data primer, `--epochs 8` |
+| A2 | — | — | — | — | — | — | tidak dijalankan: anggaran dipakai untuk ablation protokol |
+| A3 | — | — | — | — | — | — | idem |
 
-## Ablation (>= 2)
+## Ablation Sprint 2 (>= 2)
 
-Dijadwalkan Sprint 2, pada lipatan dan anggaran yang sama:
+Semua ablation memakai satu seed (seed 1), lipatan 0, anggaran 8 epoch, dan data
+Sprint 1 apa adanya. Berkas bukti ada di `reports/sprint-2/`.
 
-1. Tanpa augmentasi (pergeseran fase + noise) vs dengan augmentasi.
-2. Tanpa pembobotan kelas vs dengan pembobotan kelas.
-3. (opsional) GRU satu arah vs dua arah.
+### 1. S0 vs S1 — lintas-pemasangan vs dalam-pemasangan (utama)
+
+| Varian | Protokol validasi | n_val | val_acc | val_macro_f1 | F1 kelas 0/1/2/3 |
+|---|---|---:|---:|---:|---|
+| S0 | validasi = pemasangan berbeda dari latih (final) | 809 | 0.2522 | **0.1764** | 0.428 / 0.206 / 0.008 / 0.063 |
+| S1 | validasi = jendela acak dari pemasangan latih (sengaja bocor) | 300 | 0.5333 | **0.5189** | 0.527 / 0.430 / 0.786 / 0.333 |
+
+**Kesimpulan:** S1 jauh lebih tinggi karena jendela validasi berasal dari
+pemasangan yang sama (bahkan tumpang-tindih dengan jendela latih). F1 tinggi
+pada validasi seblok adalah hafalan pemasangan; protokol final **tetap S0**.
+
+### 2. M0 vs M1 — konsistensi efek mur (utama, diagnostik mutu)
+
+RMS = akselerasi tiga sumbu setelah DC per jendela dibuang. Tabel lengkap:
+`reports/sprint-2/diagnostik_m0_rms_median.csv` dan `diagnostik_m1_efek.json`.
+
+| Kecepatan | Selisih dalam pemasangan (efek mur) | Selisih antar-pemasangan (taraf sama) | Rasio dalam/antar |
+|---:|---:|---:|---:|
+| 100 | 4.60 | 4.50 | 1.022 |
+| 160 | 4.63 | 4.91 | 0.944 |
+| 220 | 4.82 | 8.00 | 0.603 |
+| 255 | 9.95 | 29.59 | 0.336 |
+
+**Kesimpulan:** pada 220–255 variasi antar-pemasangan lebih besar daripada
+efek jumlah mur (rasio 0.60 dan 0.34), sehingga urutan RMS tidak konsisten
+lintas-pemasangan—temuan Sprint 1 terbukti secara kuantitatif.
+
+### 3. C0 vs C1 — kelas digabung (diagnostik kasar)
+
+| Varian | Kelas | n_val | val_acc | val_macro_f1 | F1 0 mur / ≥1 mur |
+|---|---|---:|---:|---:|---|
+| C0 | 4 kelas | 809 | 0.2522 | 0.1764 | — |
+| C1 | biner 0 vs ≥1 | 809 | 0.6242 | 0.4481 | 0.136 / 0.760 |
+
+**Kesimpulan:** C1 tidak lebih baik dari tebakan: konstanta kelas mayoritas
+memberi akurasi 0.748 dan macro-F1 0.428, sedangkan tebakan acak seragam
+memberi macro-F1 ≈ 0.466. Akurasi C1 (0.624) di bawah konstanta mayoritas dan
+F1 kelas 0 hanya 0.136; penggabungan kelas tidak menyelamatkan sinyal.
+
+### 4. V0 vs V1 — semua kecepatan vs hanya 255 (opsional)
+
+| Varian | Data | n_val | val_acc | val_macro_f1 | F1 0/1/2/3 |
+|---|---|---:|---:|---:|---|
+| V0 | semua kecepatan | 809 | 0.2522 | 0.1764 | 0.428 / 0.206 / 0.008 / 0.063 |
+| V1 | hanya kipas 255 | 204 | 0.3137 | 0.2300 | 0.476 / 0.029 / 0.000 / 0.415 |
+
+**Kesimpulan:** V1 tetap sekitar acak (0.23); membatasi kecepatan tidak
+memperbaiki pemisahan lintas-pemasangan.
 
 ## Hasil 3 seed konfigurasi akhir
 
-Dijadwalkan Sprint 2. Sprint 1 baru menjalankan **satu seed** sesuai DoD Demo Sprint 1.
+Konfigurasi akhir = A1. Tiga seed dijalankan pada protokol S0 (bukan S1).
+Data uji tidak dibuka. Tabel per seed ada di `results/122450041/per_seed.json`;
+ringkasan:
+
+| Seed | val_acc | val_macro_f1 | Durasi (s) |
+|---:|---:|---:|---:|
+| 1 | 0.2522 | 0.1764 | 355.1 |
+| 2 | 0.2633 | 0.1722 | 355.9 |
+| 3 | 0.1916 | 0.1635 | 339.4 |
+| **Rerata ± sb** | **0.2357 ± 0.0386** | **0.1707 ± 0.0066** | 350.1 ± 9.3 |
+
+Pembanding pada split yang sama: baseline softmax `val_macro_f1 0.2011`,
+Random Forest non-DL `0.1735`. Rerata RNN (0.1707) **di bawah** keduanya;
+jadi RNN tidak terbukti lebih baik dari baseline/acak.
+
+**Batas:** hasil ini setara baseline/acak; jangan diklaim sebagai model
+diagnosis yang layak. Lihat `sprint/sprint-2/122450041.md` untuk diskusi.
 
 ## Uji kerangka pada data simulasi (tugas #13, 19 Nov 2026)
 

@@ -1,0 +1,43 @@
+{
+  "ablation": "s0",
+  "keterangan": "lintas-pemasangan (protokol final Sprint 1)",
+  "seed": 1,
+  "n_val": 809,
+  "val_acc": 0.252163,
+  "val_macro_f1": 0.17639,
+  "f1_per_kelas": {
+    "0 mur": 0.428161,
+    "1 mur": 0.20614,
+    "2 mur": 0.008197,
+    "3 mur": 0.063063
+  },
+  "confusion_matrix": [
+    [
+      149,
+      23,
+      25,
+      7
+    ],
+    [
+      150,
+      47,
+      2,
+      5
+    ],
+    [
+      81,
+      116,
+      1,
+      5
+    ],
+    [
+      112,
+      66,
+      13,
+      7
+    ]
+  ],
+  "durasi_detik": 547.1,
+  "sumber": "results/122450041/metrics.json + pred_val.npy (dijalankan ulang 29 Nov 2026)",
+  "data_hash": "e952a9c409e0cba3252bf3ec1e64c656"
+}

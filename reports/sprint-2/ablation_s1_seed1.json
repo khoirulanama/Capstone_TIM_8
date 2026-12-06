@@ -1,0 +1,41 @@
+{
+  "ablation": "s1",
+  "keterangan": "dalam-pemasangan (val acak dari pemasangan latih; sengaja bocor)",
+  "seed": 1,
+  "n_train": 1142,
+  "n_val": 300,
+  "kelas_train": [
+    299,
+    296,
+    292,
+    255
+  ],
+  "kelas_val": [
+    78,
+    77,
+    79,
+    66
+  ],
+  "val_acc": 0.533333,
+  "val_macro_f1": 0.518936,
+  "f1_per_kelas": {
+    "0 mur": 0.526946,
+    "1 mur": 0.429752,
+    "2 mur": 0.785714,
+    "3 mur": 0.333333
+  },
+  "epoch_terbaik": 6,
+  "f1_terbaik_epoch": 0.518936,
+  "durasi_detik": 271.9,
+  "konfigurasi": {
+    "hidden": 64,
+    "layers": 2,
+    "dropout": 0.25,
+    "lr": 0.001,
+    "batch_size": 64,
+    "epochs": 8,
+    "augmentasi": true,
+    "bobot_kelas": true
+  },
+  "data_hash": "e952a9c409e0cba3252bf3ec1e64c656"
+}
