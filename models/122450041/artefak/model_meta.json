@@ -1,0 +1,23 @@
+{
+  "arsitektur": "GRUKipas (GRU bidirectional 2 lapis + mean/max pooling)",
+  "masukan": [
+    null,
+    400,
+    6
+  ],
+  "keluaran": 4,
+  "kelas": [
+    "0 mur",
+    "1 mur",
+    "2 mur",
+    "3 mur"
+  ],
+  "hidden": 64,
+  "layers": 2,
+  "dropout": 0.25,
+  "normalisasi_global": {
+    "mean": -2.1255076717352495e-05,
+    "std": 1.0000001192092896
+  },
+  "catatan": "normalisasi per kanal sudah dilakukan data.muat() dari data latih"
+}

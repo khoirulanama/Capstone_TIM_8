@@ -1,0 +1,41 @@
+{
+  "ablation": "v1",
+  "keterangan": "hanya kipas 255, lintas-pemasangan",
+  "seed": 1,
+  "n_train": 344,
+  "n_val": 204,
+  "kelas_train": [
+    86,
+    99,
+    99,
+    60
+  ],
+  "kelas_val": [
+    51,
+    51,
+    51,
+    51
+  ],
+  "val_acc": 0.313725,
+  "val_macro_f1": 0.229964,
+  "f1_per_kelas": {
+    "0 mur": 0.47619,
+    "1 mur": 0.028571,
+    "2 mur": 0.0,
+    "3 mur": 0.415094
+  },
+  "epoch_terbaik": 1,
+  "f1_terbaik_epoch": 0.229964,
+  "durasi_detik": 105.3,
+  "konfigurasi": {
+    "hidden": 64,
+    "layers": 2,
+    "dropout": 0.25,
+    "lr": 0.001,
+    "batch_size": 64,
+    "epochs": 8,
+    "augmentasi": true,
+    "bobot_kelas": true
+  },
+  "data_hash": "e952a9c409e0cba3252bf3ec1e64c656"
+}

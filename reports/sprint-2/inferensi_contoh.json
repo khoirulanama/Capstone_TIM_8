@@ -1,0 +1,74 @@
+{
+  "berkas_onnx": "models/122450041/artefak/gru_kipas.onnx",
+  "ukuran_kb": 408.8,
+  "runtime": "onnxruntime 1.32.0",
+  "latensi_ms_median": 5.41,
+  "contoh": [
+    {
+      "i": 1,
+      "label": "0 mur",
+      "prediksi": "0 mur",
+      "keyakinan": 0.396159,
+      "benar": true,
+      "meta": {
+        "kondisi": 13,
+        "blok": 1,
+        "ulangan": 0,
+        "kipas": 100
+      }
+    },
+    {
+      "i": 2,
+      "label": "1 mur",
+      "prediksi": "0 mur",
+      "keyakinan": 0.380986,
+      "benar": false,
+      "meta": {
+        "kondisi": 25,
+        "blok": 2,
+        "ulangan": 0,
+        "kipas": 100
+      }
+    },
+    {
+      "i": 3,
+      "label": "2 mur",
+      "prediksi": "1 mur",
+      "keyakinan": 0.363533,
+      "benar": false,
+      "meta": {
+        "kondisi": 1,
+        "blok": 0,
+        "ulangan": 0,
+        "kipas": 255
+      }
+    },
+    {
+      "i": 4,
+      "label": "3 mur",
+      "prediksi": "0 mur",
+      "keyakinan": 0.397791,
+      "benar": false,
+      "meta": {
+        "kondisi": 37,
+        "blok": 3,
+        "ulangan": 0,
+        "kipas": 100
+      }
+    },
+    {
+      "i": 5,
+      "label": "0 mur",
+      "prediksi": "2 mur",
+      "keyakinan": 0.945254,
+      "benar": false,
+      "meta": {
+        "kondisi": 24,
+        "blok": 1,
+        "ulangan": 0,
+        "kipas": 255
+      }
+    }
+  ],
+  "disclaimer": "Prediksi hanya demonstrasi B-min. Pada split lintas-pemasangan macro-F1 validasi GRU ~0,18 (mendekati acak untuk 4 kelas); jangan dipakai sebagai diagnosis beban yang dapat diandalkan."
+}

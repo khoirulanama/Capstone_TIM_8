@@ -107,3 +107,52 @@ optimizer dengan alasan tertulis, ≥ 1 regularisasi, tuning hyperparameter deng
 pencarian, ≥ 2 ablation, 3 seed pada konfigurasi akhir.
 
 Lisensi: MIT. Repo ini masuk Galeri Capstone sebagai portofolio setelah semester berakhir.
+
+## Purwarupa B-min — inferensi RNN/GRU (122450041)
+
+Purwarupa ini memilih **jalur RNN/GRU** sebagai kotak inferensi satu jendela
+getaran 1 detik → 4 skor kelas (0–3 mur). Alasan pemilihan menyebut akurasi
+**dan** latensi/ukuran, bukan hanya metrik tertinggi:
+
+| Butir | Nilai |
+|---|---|
+| Model | GRU dua arah, hidden 64, 2 lapis (konfigurasi akhir Sprint 2; artefak ONNX dari seed 1) |
+| Akurasi lintas-pemasangan (S0) | 3 seed: `val_macro_f1 0,1707 ± 0,0066` / `val_acc 0,2357 ± 0,0386` — **di bawah baseline** |
+| Ukuran ONNX | **408,8 KB** (`models/122450041/artefak/gru_kipas.onnx`) |
+| Latensi 1 jendela di CPU | **5,41 ms** median (ONNX Runtime 1.32, 1 thread, 20 ulangan) |
+| Contoh | 5 jendela dari data **validasi** (bukan uji) |
+
+> **Disclaimer ilmiah.** F1 lintas-pemasangan tidak mendukung klaim diagnosis.
+> Artefak ini menunjukkan alur inferensi dan biayanya, bukan model yang siap
+> dipakai. Ablation S1 (validasi dari pemasangan yang sama) naik ke F1 0,5189—
+> bukti hafalan pemasangan, sehingga protokol final **tidak** diganti ke S1.
+
+Contoh inferensi (prediksi vs label) dari `reports/sprint-2/inferensi_contoh.json`:
+
+| # | Label | Prediksi | Keyakinan | Blok / pasang / kipas | Benar? |
+|---:|---|---|---:|---|---|
+| 1 | 0 mur | 0 mur | 0,396 | 1 / 1 / 100 | ya |
+| 2 | 1 mur | 0 mur | 0,381 | 2 / 1 / 100 | tidak |
+| 3 | 2 mur | 1 mur | 0,364 | 0 / 1 / 255 | tidak |
+| 4 | 3 mur | 0 mur | 0,398 | 3 / 1 / 100 | tidak |
+| 5 | 0 mur | 2 mur | **0,945** | 1 / 1 / 255 | tidak |
+
+Baris 5 adalah contoh paling penting: model sangat yakin (0,945) tetapi salah.
+Keyakinan tinggi pada satu jendela tidak boleh dibaca sebagai diagnosis.
+
+Menjalankan:
+
+```bash
+# inferensi 5 contoh validasi (ONNX Runtime bila tersedia)
+python models/122450041/inferensi.py
+# atau di Python 3.12 yang memiliki onnxruntime:
+py -3.12 models/122450041/inferensi.py --json-out reports/sprint-2/inferensi_contoh.json
+
+# diagnostik mengapa model belum layak (RMS per mur × kecepatan × pemasangan)
+python models/122450041/diagnostik.py
+```
+
+Diagnostik M0/M1 menunjukkan pada kecepatan 220–255 selisih RMS
+antar-pemasangan 1,7–3,0 kali selisih antar-taraf mur; urutan RMS berubah
+antar-blok. Karena itu purwarupa menyertakan tabel diagnostik, bukan hanya
+tabel prediksi.

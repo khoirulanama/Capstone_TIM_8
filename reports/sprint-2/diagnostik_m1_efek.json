@@ -1,0 +1,42 @@
+{
+  "n_jendela": 2360,
+  "n_kondisi": 144,
+  "n_blok": 12,
+  "n_pemasangan": 3,
+  "rms_median_global": 47.475,
+  "m1": [
+    {
+      "kipas": 100,
+      "dalam_pemasangan_median": 4.6,
+      "antar_pemasangan_median": 4.5,
+      "rasio_dalam_antar": 1.022,
+      "rms_min": 32.381200675474595,
+      "rms_max": 38.59473047923102
+    },
+    {
+      "kipas": 160,
+      "dalam_pemasangan_median": 4.63,
+      "antar_pemasangan_median": 4.91,
+      "rasio_dalam_antar": 0.944,
+      "rms_min": 42.1182789517282,
+      "rms_max": 49.857763874490445
+    },
+    {
+      "kipas": 220,
+      "dalam_pemasangan_median": 4.82,
+      "antar_pemasangan_median": 8.0,
+      "rasio_dalam_antar": 0.603,
+      "rms_min": 43.93680505646052,
+      "rms_max": 58.178725138065964
+    },
+    {
+      "kipas": 255,
+      "dalam_pemasangan_median": 9.95,
+      "antar_pemasangan_median": 29.59,
+      "rasio_dalam_antar": 0.336,
+      "rms_min": 43.29620482023621,
+      "rms_max": 79.12075141286344
+    }
+  ],
+  "catatan": "RMS = akselerasi 3 sumbu setelah DC per jendela dibuang. M1 memakai jangkauan (maks-min) median RMS; rasio < 1 berarti variasi antar-pemasangan lebih besar daripada efek mur."
+}
