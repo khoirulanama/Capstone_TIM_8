@@ -3,8 +3,10 @@
   "sesi": "data/sesi-20261116-182908",
   "sha256_label": "234086bd36699773f62fe3b8989b0c9ff181b56bfd4f29fd3e343bc9b7dcea71",
   "berkas": [
+    "data/sesi-20261116-182908/aktuator.csv",
+    "data/sesi-20261116-182908/imu.csv",
     "data/sesi-20261116-182908/label.csv",
-    "data/sesi-20261116-182908/imu.csv"
+    "data/sesi-20261116-182908/rencana.yaml"
   ],
   "keluarkan": [],
   "catatan": "Data asli meja uji sesi 16 Nov 2026: 144 kondisi (12 blok x 12), tidak ada kondisi dikeluarkan. IMU kipas sekitar 386 Hz; 10 kondisi dengan laju di bawah 350/s (lihat data/CATATAN-SESI.md)."
