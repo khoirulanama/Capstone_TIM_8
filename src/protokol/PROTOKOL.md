@@ -26,7 +26,7 @@ yang disetujui pembimbing.
 | Metrik utama untuk komparasi | macro-F1 (juga akurasi); rerata ± simpangan baku dari 3 seed; ukuran ONNX (KB) dan latensi (ms) di laptop meja |
 | Anggaran komputasi per run | ≤ 20 menit CPU laptop (data kecil: ≈ 0,5–2 menit per run; AE ≈ 95 detik di CPU) |
 | Evaluasi data uji | Sekali per lipatan, oleh Penjaga Data, pada sprint terakhir: `--final` untuk lipatan 0, 1, 2 (masing-masing 3 seed). Tidak ada pemilihan model atau penyetelan berdasarkan data uji |
-| `data_hash` saat dibekukan | e952a9c409e0cba3252bf3ec1e64c656 (sama pada keempat anggota tim; dihitung dari label.csv dan imu.csv sesi ini); sha256 `label.csv` sesi ini: `234086bd36699773f62fe3b8989b0c9ff181b56bfd4f29fd3e343bc9b7dcea71` |
+| `data_hash` saat dibekukan | 7a9fdbd8bfc6ef43e1a9c67599a24497 sejak Sprint 2 (Sprint 0–1: e952a9c409e0cba3252bf3ec1e64c656, dihitung dari label.csv dan imu.csv saja; sama pada keempat anggota tim; kini dihitung dari aktuator.csv, imu.csv, label.csv, rencana.yaml sesi ini); sha256 `label.csv` sesi ini: `234086bd36699773f62fe3b8989b0c9ff181b56bfd4f29fd3e343bc9b7dcea71` |
 
 Disetujui pembimbing pada: ⟨…⟩ (tautan *pull request*: ⟨…⟩)
 
@@ -72,6 +72,38 @@ Pemotong jendela (`jendela.py`) disesuaikan dengan format data asli yang ternyat
 | Ukuran rencana | 96 kondisi, 12 detik | 144 kondisi, 18 detik ⇒ 17 jendela uji per kondisi |
 
 Pemisahan per blok dan pemeriksaan kebocoran tetap lulus untuk ketiga lipatan. Hasil `periksa_mutu` (laju IMU gagal pada 10 kondisi, dua peringatan amplitudo dan kesesuaian label) dicatat apa adanya di `data/CATATAN-SESI.md`; tidak ada kondisi yang dikeluarkan.
+
+## Protokol Sprint 2 (7 Des 2026) dan perubahannya dari Sprint 1
+
+Sprint 2 memakai data Sprint 1 **apa adanya** (sesi `sesi-20261116-182908`, tanpa pengambilan data ulang). Fokusnya
+diagnostik mutu data dan laporan jujur tentang di mana sinyal mur hilang, bukan penyetelan hyperparameter.
+
+| Butir | Sprint 1 | Sprint 2 |
+|---|---|---|
+| Satuan pemisahan, lipatan, seed split | blok; 3 lipatan; seed 2026 | **tidak berubah** |
+| Evaluasi pengembangan | validasi lipatan 0 (lintas pemasangan) | **tidak berubah**; protokol final tidak diganti ke validasi satu-pemasangan |
+| Data uji (`--final`) | belum disentuh | **tetap belum disentuh**; `n_test = 0` pada semua `metrics.json` |
+| Pembanding acak | tidak dicantumkan | macro-F1 ≈ 0,25 (4 kelas seimbang) dicantumkan di setiap tabel hasil |
+| Ablation | belum ada | minimal dua per jalur, satu seed, dicatat di `models/<nim>/catatan.md`; pilihan: lintas- vs dalam-pemasangan, konsistensi efek mur, satu kecepatan vs semua, kelas digabung |
+| Tiga seed | untuk semua jalur | hanya untuk konfigurasi akhir, dan hanya bila hasilnya di atas tebakan acak pada protokol lintas pemasangan; bila tetap setara acak, cukup satu seed ditambah diagnostik |
+| Uji otomatis | pemeriksa validitas `metrics.json` | ditambah `pytest tests` (pemisah tanpa irisan blok/kondisi/pemasangan, empat taraf mur di tiap bagian, normalisasi dari data latih, `data_hash` seragam, `n_test = 0`) |
+| Diagnostik data | catatan QC sesi | `sprint/sprint-2/diagnostik_data_123450010.py` → `diagnostik-data-123450010.md` (hanya pemasangan latih dan validasi lipatan 0) |
+
+**Ringkasan diagnostik (rincian dan angka lengkap di `sprint/sprint-2/diagnostik-data-123450010.md`):**
+- RMS getaran naik monoton bersama jumlah mur pada 1 dari 8 kombinasi (pemasangan × kecepatan); pada keempat
+  kecepatan, selisih antar-pemasangan untuk taraf mur yang sama sama besar atau lebih besar daripada efek 0→3 mur.
+- Uji acak label per blok (24 permutasi): F1 lintas pemasangan 0,219 pada kedua arah, p = 0,58 dan 0,71 (tidak berbeda dari label acak).
+- Leave-one-blok-out: pemasangan dikenali dengan akurasi 0,60 (acak 0,50), sedangkan macro-F1 taraf mur 0,06 (acak 0,25).
+- Akselerasi saja, giroskop saja, dan keenam kanal sama-sama sekitar 0,22 macro-F1; arus kipas (`daya.csv`) tidak menunjukkan pola per taraf mur.
+- Membuang empat kondisi beramplitudo ekstrem (14, 87, 97, 98) tidak mengubah F1 (0,2187 → 0,2193).
+- Kesimpulan: pada data Sprint 1, variasi pemasangan lebih besar daripada sinyal beban; data belum cukup untuk menjawab pertanyaan kasus
+  pada protokol lintas pemasangan. Ini batas data, bukan kegagalan arsitektur.
+
+**`data_hash`.** Sesuai DoD kartu #24, `data_hash` tim sejak Sprint 2 adalah `7a9fdbd8bfc6ef43e1a9c67599a24497`: `data/MANIFEST.json`
+mencantumkan empat berkas (`aktuator.csv`, `imu.csv`, `label.csv`, `rencana.yaml`) dan parameter `split:2026`. Sebelumnya MANIFEST hanya
+mencantumkan `imu.csv` dan `label.csv` (hash `e952a9c409e0cba3252bf3ec1e64c656`, dipakai di seluruh hasil Sprint 1). **Datanya sama**;
+hanya daftar berkas yang dihitung bertambah. Akibatnya `metrics.json` lama tidak lagi cocok dengan `data_hash` saat ini; setiap anggota
+menjalankan ulang jalurnya pada Sprint 2, dan `run_all.py` menolak tabel komparasi sampai hash seragam.
 
 ## Mengapa berbeda dari contoh starter (Fashion-MNIST)
 

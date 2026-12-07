@@ -78,7 +78,7 @@ py sprint/sprint-1/periksa_metrics_semua_123450010.py   # validitas metrics.json
 py run_all.py                           # semua model + tabel komparasi
 ```
 
-`data_hash` yang benar untuk tim: `e952a9c409e0cba3252bf3ec1e64c656`.
+`data_hash` yang benar untuk tim: `7a9fdbd8bfc6ef43e1a9c67599a24497` (sejak Sprint 2; sebelumnya `e952a9c4…` dari dua berkas).
 
 Perintah memakai `py` (Windows); di Linux/macOS ganti dengan `python`. Contoh ini memakai seed 1; hasil akhir memakai seed 1, 2, 3 (lihat bagian Sprint 1).
 
