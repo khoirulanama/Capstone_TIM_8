@@ -26,7 +26,7 @@
   },
   "epoch_terbaik": 6,
   "f1_terbaik_epoch": 0.518936,
-  "durasi_detik": 271.9,
+  "durasi_detik": 277.4,
   "konfigurasi": {
     "hidden": 64,
     "layers": 2,
@@ -37,5 +37,5 @@
     "augmentasi": true,
     "bobot_kelas": true
   },
-  "data_hash": "e952a9c409e0cba3252bf3ec1e64c656"
+  "data_hash": "7a9fdbd8bfc6ef43e1a9c67599a24497"
 }

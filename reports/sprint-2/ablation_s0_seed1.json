@@ -1,8 +1,21 @@
 {
   "ablation": "s0",
-  "keterangan": "lintas-pemasangan (protokol final Sprint 1)",
+  "keterangan": "lintas-pemasangan (protokol final)",
   "seed": 1,
+  "n_train": 1442,
   "n_val": 809,
+  "kelas_train": [
+    377,
+    373,
+    371,
+    321
+  ],
+  "kelas_val": [
+    204,
+    204,
+    203,
+    198
+  ],
   "val_acc": 0.252163,
   "val_macro_f1": 0.17639,
   "f1_per_kelas": {
@@ -11,33 +24,18 @@
     "2 mur": 0.008197,
     "3 mur": 0.063063
   },
-  "confusion_matrix": [
-    [
-      149,
-      23,
-      25,
-      7
-    ],
-    [
-      150,
-      47,
-      2,
-      5
-    ],
-    [
-      81,
-      116,
-      1,
-      5
-    ],
-    [
-      112,
-      66,
-      13,
-      7
-    ]
-  ],
-  "durasi_detik": 547.1,
-  "sumber": "results/122450041/metrics.json + pred_val.npy (dijalankan ulang 29 Nov 2026)",
-  "data_hash": "e952a9c409e0cba3252bf3ec1e64c656"
+  "epoch_terbaik": 8,
+  "f1_terbaik_epoch": 0.17639,
+  "durasi_detik": 407.2,
+  "konfigurasi": {
+    "hidden": 64,
+    "layers": 2,
+    "dropout": 0.25,
+    "lr": 0.001,
+    "batch_size": 64,
+    "epochs": 8,
+    "augmentasi": true,
+    "bobot_kelas": true
+  },
+  "data_hash": "7a9fdbd8bfc6ef43e1a9c67599a24497"
 }

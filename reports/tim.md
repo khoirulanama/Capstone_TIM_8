@@ -18,8 +18,11 @@ Split beku seed 2026; lipatan 0 memakai pemasangan berbeda untuk latih (1.442
 jendela), validasi (809), dan uji (807). Normalisasi per kanal hanya dari data
 latih. Metrik utama macro-F1 (4 kelas); anggaran ≤ 20 menit per run di CPU
 laptop. Data uji hanya dibuka sekali pada sprint terakhir oleh Penjaga Data;
-Sprint 2 **tidak** menjalankan `--final`. Semua hasil memakai
-`data_hash = e952a9c409e0cba3252bf3ec1e64c656`.
+Sprint 2 **tidak** menjalankan `--final`. Hasil Sprint 1 memakai
+`data_hash = e952a9c409e0cba3252bf3ec1e64c656`; sejak 7 Des 2026 `MANIFEST` tim
+mencakup empat berkas (aktuator, imu, label, rencana) sehingga `data_hash` menjadi
+`7a9fdbd8bfc6ef43e1a9c67599a24497`, dan jalur RNN sudah dijalankan ulang dengan hash itu
+(data `imu.csv`/`label.csv` identik, jadi metrik tidak berubah).
 
 ## Hasil
 
@@ -31,7 +34,7 @@ Angka RNN di bawah adalah konfigurasi akhir 3 seed; model lain masih seed 1.
 | baseline softmax | 1 | 0,2237 | 0,2011 | 7 |
 | non-DL Random Forest | 1 | 0,1953 | 0,1735 | 18 |
 | CNN | 1 | 0,2559 | 0,2351 | 74 |
-| **RNN/GRU** | **1–3** | **0,2357 ± 0,0386** | **0,1707 ± 0,0066** | **350,1 ± 9,3** |
+| **RNN/GRU** | **1–3** | **0,2357 ± 0,0386** | **0,1707 ± 0,0066** | **384,0 ± 24,0** |
 | Transformer | 1 | 0,2015 | 0,1819 | 46 |
 | Autoencoder | 1 | 0,2621 | 0,2003 | 170 |
 
@@ -68,7 +71,8 @@ Komponen yang tidak tersedia (bila ada): siapa, mengapa, dan dampaknya pada komp
 ## Bagian RNN/GRU (122450041) — Sprint 2
 
 Data Sprint 1 dipakai apa adanya (sesi `sesi-20261116-182908`,
-`data_hash = e952a9c409e0cba3252bf3ec1e64c656`); tidak ada pengambilan data
+`data_hash` Sprint 1 `e952a9c409e0cba3252bf3ec1e64c656`, kini
+`7a9fdbd8bfc6ef43e1a9c67599a24497` setelah MANIFEST 4 berkas); tidak ada pengambilan data
 ulang dan data uji tidak dibuka. Konfigurasi akhir tetap GRU dua arah
 (hidden 64, 2 lapis, dropout 0,25, AdamW, augmentasi, pembobotan kelas).
 
@@ -92,10 +96,10 @@ pemasangan, bukan generalisasi.
 
 | Seed | val_acc | val_macro_f1 | Durasi (s) |
 |---:|---:|---:|---:|
-| 1 | 0,2522 | 0,1764 | 355,1 |
-| 2 | 0,2633 | 0,1722 | 355,9 |
-| 3 | 0,1916 | 0,1635 | 339,4 |
-| **Rerata ± sb** | **0,2357 ± 0,0386** | **0,1707 ± 0,0066** | 350,1 ± 9,3 |
+| 1 | 0,2522 | 0,1764 | 411,0 |
+| 2 | 0,2633 | 0,1722 | 365,2 |
+| 3 | 0,1916 | 0,1635 | 375,9 |
+| **Rerata ± sb** | **0,2357 ± 0,0386** | **0,1707 ± 0,0066** | 384,0 ± 24,0 |
 
 Pembanding: baseline softmax 0,2011; Random Forest non-DL 0,1735. Rerata RNN
 (0,1707) di bawah keduanya.

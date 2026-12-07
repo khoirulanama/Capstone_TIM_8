@@ -108,10 +108,10 @@ ringkasan:
 
 | Seed | val_acc | val_macro_f1 | Durasi (s) |
 |---:|---:|---:|---:|
-| 1 | 0.2522 | 0.1764 | 355.1 |
-| 2 | 0.2633 | 0.1722 | 355.9 |
-| 3 | 0.1916 | 0.1635 | 339.4 |
-| **Rerata ± sb** | **0.2357 ± 0.0386** | **0.1707 ± 0.0066** | 350.1 ± 9.3 |
+| 1 | 0.2522 | 0.1764 | 411.0 |
+| 2 | 0.2633 | 0.1722 | 365.2 |
+| 3 | 0.1916 | 0.1635 | 375.9 |
+| **Rerata ± sb** | **0.2357 ± 0.0386** | **0.1707 ± 0.0066** | 384.0 ± 24.0 |
 
 Pembanding pada split yang sama: baseline softmax `val_macro_f1 0.2011`,
 Random Forest non-DL `0.1735`. Rerata RNN (0.1707) **di bawah** keduanya;
@@ -155,13 +155,19 @@ Perintah: `python models/122450041/run.py --seed 1` (lipatan 0, perangkat CPU la
 | `val_acc` | **0.252163** (0,2522) |
 | `val_macro_f1` (metrik utama) | **0.176390** (0,1764) |
 | Durasi pelatihan | 547,1 detik (≈ 9,1 menit; anggaran ≤ 20 menit) |
-| `data_hash` | `e952a9c409e0cba3252bf3ec1e64c656` (sama dengan `data/MANIFEST.json`) |
+| `data_hash` | `e952a9c409e0cba3252bf3ec1e64c656` (saat Sprint 1) |
 | Epoch | 8 (bawaan `run.py` di `main`) |
 
 > **Riwayat:** PR #20 (19 Nov, `--epochs 30`, early stop epoch 13) mencatat
 > `val_acc 0.2460` / `val_macro_f1 0.1990` / 832,7 detik. Commit `dc8fb25`
 > (29 Nov) mengubah bawaan menjadi `--epochs 8` dan menjalankan ulang seluruh
 > jalur lewat `run_all.py`; angka di tabel mengikuti artefak resmi di `main`.
+
+> **Perubahan `data_hash` (7 Des 2026).** `MANIFEST` tim kini mencantumkan empat berkas
+> (`aktuator.csv`, `imu.csv`, `label.csv`, `rencana.yaml`), sehingga `data_hash` menjadi
+> `7a9fdbd8bfc6ef43e1a9c67599a24497`. Berkas yang dipakai melatih (`imu.csv`, `label.csv`)
+> tidak berubah, jadi prediksi dan metrik sama; seluruh artefak Sprint 2 dijalankan ulang
+> dengan hash baru, sedangkan angka Sprint 1 di atas tetap dicatat dengan hash lamanya sebagai riwayat.
 
 Pembanding non-DL tim (fitur statistik + FFT + Random Forest, seed 1, data yang sama):
 
