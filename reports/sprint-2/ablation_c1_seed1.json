@@ -1,0 +1,35 @@
+{
+  "ablation": "c1",
+  "keterangan": "biner 0 mur vs >=1 mur, lintas-pemasangan",
+  "seed": 1,
+  "n_train": 1442,
+  "n_val": 809,
+  "kelas_train": [
+    377,
+    1065
+  ],
+  "kelas_val": [
+    204,
+    605
+  ],
+  "val_acc": 0.624227,
+  "val_macro_f1": 0.448119,
+  "f1_per_kelas": {
+    "0 mur": 0.136364,
+    ">=1 mur": 0.759874
+  },
+  "epoch_terbaik": 3,
+  "f1_terbaik_epoch": 0.448119,
+  "durasi_detik": 372.8,
+  "konfigurasi": {
+    "hidden": 64,
+    "layers": 2,
+    "dropout": 0.25,
+    "lr": 0.001,
+    "batch_size": 64,
+    "epochs": 8,
+    "augmentasi": true,
+    "bobot_kelas": true
+  },
+  "data_hash": "7a9fdbd8bfc6ef43e1a9c67599a24497"
+}

@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import json
 import random
 import subprocess
 import sys
@@ -162,6 +163,7 @@ def latih_dan_prediksi(
     patience: int,
     augmentasi: bool,
     bobot_kelas: bool,
+    simpan_artefak: bool = False,
 ) -> tuple[np.ndarray, np.ndarray | None]:
     """Latih GRU dan kembalikan (pred_val, pred_test|None)."""
     atur_seed(seed)
@@ -289,6 +291,43 @@ def latih_dan_prediksi(
     model.load_state_dict(terbaik)
     model.eval()
 
+    # ---- Simpan artefak opsional untuk purwarupa (bukan hasil resmi) ----
+    if simpan_artefak:
+        folder = AKAR / "models" / NIM / "artefak"
+        folder.mkdir(parents=True, exist_ok=True)
+        torch.save(
+            {
+                "state_dict": model.state_dict(),
+                "n_keluaran": n_keluaran,
+                "hidden": hidden,
+                "layers": layers,
+                "dropout": dropout,
+                "mu": mu,
+                "sd": sd,
+                "kelas": list(getattr(data, "KELAS", [])),
+            },
+            folder / "model.pt",
+        )
+        (folder / "model_meta.json").write_text(
+            json.dumps(
+                {
+                    "arsitektur": "GRUKipas (GRU bidirectional 2 lapis + mean/max pooling)",
+                    "masukan": [None, PANJANG_JENDELA, N_KANAL],
+                    "keluaran": n_keluaran,
+                    "kelas": list(getattr(data, "KELAS", [])),
+                    "hidden": hidden,
+                    "layers": layers,
+                    "dropout": dropout,
+                    "normalisasi_global": {"mean": mu, "std": sd},
+                    "catatan": "normalisasi per kanal sudah dilakukan data.muat() dari data latih",
+                },
+                indent=2,
+                ensure_ascii=False,
+            ) + "\n",
+            encoding="utf-8",
+        )
+        print(f"[artefak] state_dict + metadata -> {folder.relative_to(AKAR)}")
+
     # ---- Prediksi akhir memakai bobot terbaik ----
     with torch.no_grad():
         if regresi:
@@ -333,6 +372,8 @@ def main() -> None:
                     help="matikan pergeseran fase dan noise saat latih")
     ap.add_argument("--tanpa-bobot-kelas", action="store_true",
                     help="matikan pembobotan kelas pada cross-entropy")
+    ap.add_argument("--simpan-artefak", action="store_true",
+                    help="simpan state_dict + metadata untuk ekspor ONNX/purwarupa")
     a = ap.parse_args()
 
     t0 = time.time()
@@ -348,6 +389,7 @@ def main() -> None:
         patience=a.patience,
         augmentasi=not a.tanpa_augmentasi,
         bobot_kelas=not a.tanpa_bobot_kelas,
+        simpan_artefak=a.simpan_artefak,
     )
     durasi = time.time() - t0
 
@@ -370,6 +412,25 @@ def main() -> None:
         perintah += ["--pred-test", str(out / "pred_test.npy")]
 
     subprocess.run(perintah, check=True, cwd=AKAR)
+
+    # metrics.json hanya menyimpan seed terakhir; simpan juga tiap seed untuk
+    # tabel rerata +/- simpangan baku pada laporan Sprint 2.
+    hasil = json.loads((out / "metrics.json").read_text("utf-8"))
+    per_seed_path = out / "per_seed.json"
+    per_seed = json.loads(per_seed_path.read_text("utf-8")) if per_seed_path.exists() else {}
+    per_seed[str(a.seed)] = {
+        "metrik": hasil["metrik"],
+        "durasi_detik": hasil.get("durasi_detik"),
+        "konfigurasi": {
+            "hidden": a.hidden, "layers": a.layers, "dropout": a.dropout,
+            "lr": a.lr, "batch_size": a.batch_size, "epochs": a.epochs,
+            "patience": a.patience, "augmentasi": not a.tanpa_augmentasi,
+            "bobot_kelas": not a.tanpa_bobot_kelas,
+        },
+    }
+    per_seed_path.write_text(
+        json.dumps(per_seed, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     print(f"[output] pred_val={tuple(np.asarray(pred_val).shape)} "
           f"durasi={durasi:.1f} s -> {out.relative_to(AKAR)}")
 
