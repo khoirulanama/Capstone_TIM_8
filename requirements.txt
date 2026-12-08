@@ -6,4 +6,8 @@ matplotlib>=3.8
 pyyaml>=6.0
 scipy>=1.11
 scikit-learn>=1.4
+# purwarupa B-min: ekspor/inferensi ONNX. onnxruntime opsional dan belum
+# tersedia untuk Python 3.15; gunakan Python 3.12 bila ingin latensi ORT.
+onnx>=1.16
+# onnxruntime>=1.18
 pytest>=8
