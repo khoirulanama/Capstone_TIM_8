@@ -4,7 +4,7 @@
       "val_acc": 0.252163,
       "val_macro_f1": 0.17639
     },
-    "durasi_detik": 411.0,
+    "durasi_detik": 642.2,
     "konfigurasi": {
       "hidden": 64,
       "layers": 2,
@@ -22,7 +22,7 @@
       "val_acc": 0.263288,
       "val_macro_f1": 0.172204
     },
-    "durasi_detik": 365.2,
+    "durasi_detik": 854.1,
     "konfigurasi": {
       "hidden": 64,
       "layers": 2,
@@ -40,7 +40,7 @@
       "val_acc": 0.191595,
       "val_macro_f1": 0.163505
     },
-    "durasi_detik": 375.9,
+    "durasi_detik": 850.0,
     "konfigurasi": {
       "hidden": 64,
       "layers": 2,
