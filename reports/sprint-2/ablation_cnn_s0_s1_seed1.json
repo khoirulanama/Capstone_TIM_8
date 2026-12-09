@@ -1,0 +1,22 @@
+{
+  "protocol": "Sprint 2 diagnostic; no test evaluation",
+  "seed": 1,
+  "data_hash": "7a9fdbd8bfc6ef43e1a9c67599a24497",
+  "random_macro_f1_4_class": 0.25,
+  "S0_cross_installation": {
+    "acc": 0.273176761433869,
+    "macro_f1": 0.25484800921030193,
+    "n_train": 1442,
+    "n_val": 809,
+    "seconds": 138.7
+  },
+  "S1_within_installation": {
+    "acc": 0.3888888888888889,
+    "macro_f1": 0.3659009613234966,
+    "n_train": 564,
+    "n_val": 180,
+    "n_shared_conditions": 48,
+    "seconds": 21.3
+  },
+  "note": "S1 deliberately shares installation and condition identities; it is not the final validation protocol."
+}

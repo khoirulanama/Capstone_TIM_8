@@ -2,10 +2,10 @@
 
 ## Konfigurasi untuk data aktual
 
-Masukan adalah audio mono 1 detik pada 400 Hz (400 sampel), bukan sinyal
-getaran langsung. `run.py` mengubah tiap jendela menjadi log-magnitudo STFT
-ukuran 65 frekuensi × 9 frame waktu (FFT 128, hop 32), lalu memakai CNN 2D
-ringkas dengan 16/32/48 kanal. Normalisasi fitur dihitung dari train saja.
+Masukan adalah enam kanal IMU 1 detik pada 400 Hz (400 sampel per kanal).
+`run.py` mengubah tiap jendela menjadi log-magnitudo STFT ukuran 65 frekuensi ×
+9 frame waktu (FFT 128, hop 32), lalu memakai CNN 2D ringkas dengan 16/32/48
+kanal. Normalisasi fitur dihitung dari train saja.
 AdamW (`lr=0.001`, `weight_decay=1e-3`), dropout, dan pemilihan checkpoint
 berdasarkan macro-F1 validasi mengendalikan overfitting pada data yang terbatas.
 Pelatihan berhenti setelah 15 epoch tanpa peningkatan, dengan batas 100 epoch.
@@ -37,9 +37,31 @@ hasilnya tidak mewakili arsitektur STFT baru maupun data aktual:
 Konfigurasi tabel ini adalah catatan historis untuk model 1D simulasi. Tuning
 untuk model 2D pada audio aktual belum dilakukan.
 
-## 4. Rencana Ablation (≥ 2)
-1. **Ablation 1**: Tanpa normalisasi STFT vs normalisasi dengan statistik train.
-2. **Ablation 2**: Bandingkan STFT FFT 128 vs FFT 64 untuk menguji resolusi frekuensi.
+## 4. Ablation Sprint 2 (seed 1)
+
+Data Sprint 1 dipakai apa adanya. Pembanding acak macro-F1 untuk 4 kelas seimbang
+adalah 0,25. Hasil S0/S1 direproduksi oleh `ablasi_sprint2.py` dan diringkas pada
+`reports/sprint-2/ablation_cnn_s0_s1_seed1.json`; tidak ada evaluasi data uji.
+
+| Varian | Protokol / perubahan | Akurasi | F1-makro | Kesimpulan |
+|---|---|---:|---:|---|
+| S0 | Val pemasangan berbeda dari latih (protokol resmi); 1.442 latih, 809 val | 0,2732 | 0,2548 | Setara tebakan acak; variasi pemasangan membatasi generalisasi. |
+| S1 | Val jendela acak dari pemasangan latih; 564 latih, 180 val; 48 kondisi dibagi bersama | 0,3889 | 0,3659 | F1 naik pada validasi se-pemasangan, konsisten dengan hafalan ciri pemasangan/kondisi; bukan protokol final. |
+| M1 | Analisis mutu RMS: efek 0→3 mur dalam blok dibanding selisih antar-blok untuk taraf sama (4 kecepatan) | — | — | Selisih antar-pemasangan terbesar ≥ efek mur terbesar di 4/4 kecepatan; RMS monoton hanya 1/8 kombinasi pemasangan × kecepatan. |
+
+M1 bukan perubahan arsitektur; ini ablation mutu data yang diminta pembimbing.
+Angkanya berasal dari tabel Sprint 2 tim di
+`sprint/sprint-2/diagnostik-data-123450010.md`, dengan rincian pasangan nilai RMS
+per kecepatan dan taraf mur. Fitur RMS menunjukkan pengaruh pemasangan setidaknya
+sebesar pengaruh mur pada seluruh kecepatan yang diuji.
+
+S0 adalah konfigurasi akhir yang dipertahankan: CNN STFT 128, kanal 16/32/48,
+AdamW lr 0,001, weight decay 0,001, batch 64, early stopping maksimum 100 epoch.
+Seed 1 menghasilkan F1 `0,2548`, hanya 0,0048 di atas baseline acak dan setara
+secara praktis. Sesuai DoD diagnostik, hanya satu seed dijalankan; seed 2 dan 3
+tidak dijalankan karena jalur lintas-pemasangan tidak menunjukkan pemisahan yang
+bermakna. Jangan menyimpulkan konfigurasi ini berhasil mengidentifikasi taraf
+mur pada pemasangan baru.
 
 ## 5. Hasil historis seed 1 (CNN 1D, data simulasi)
 - **Seed 1**:
@@ -59,8 +81,8 @@ berdasarkan `ulangan_blok` (1=train, 2=validasi, 3=test); test belum dievaluasi.
 |---|---:|---:|---:|---|
 | 1 | 0.368873 | 0.294255 | 6.5 s | `1ff2f8194134ce9c2023b9faa52d9f88` |
 
-Angka ini berasal dari arsitektur CNN 1D pada waveform mentah sebelum penyesuaian
-STFT di `run.py`; jangan dipakai sebagai hasil konfigurasi baru. Konfigurasi STFT
-perlu dijalankan ulang untuk memperbarui hasil dan selanjutnya diuji dengan tiga
-seed. Audio adalah pengukuran akustik; hasil tidak boleh disebut pengukuran
-getaran langsung.
+Angka ini berasal dari arsitektur CNN 1D sebelum penyesuaian STFT di `run.py`; jangan
+dipakai sebagai hasil konfigurasi baru. Hasil CNN STFT aktual Sprint 2 memakai IMU
+enam kanal, sesuai protokol tim. Data Sprint 1 tidak cukup untuk menjawab apakah
+taraf mur teridentifikasi lintas pemasangan; batasan ini dicatat sebagai batas data,
+bukan diperbaiki dengan split se-pemasangan.
