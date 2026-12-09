@@ -1,0 +1,23 @@
+{
+  "1": {
+    "metrik": {
+      "val_acc": 0.201483,
+      "val_macro_f1": 0.181882
+    },
+    "durasi_detik": 55.0
+  },
+  "2": {
+    "metrik": {
+      "val_acc": 0.217553,
+      "val_macro_f1": 0.188774
+    },
+    "durasi_detik": 54.2
+  },
+  "3": {
+    "metrik": {
+      "val_acc": 0.201483,
+      "val_macro_f1": 0.171327
+    },
+    "durasi_detik": 55.1
+  }
+}
