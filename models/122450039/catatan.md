@@ -29,9 +29,9 @@ konsolidasi tim. Rerata dan simpangan baku sama dengan tabel
 
 | seed | val_acc | val_macro_f1 |
 |---:|---:|---:|
-| 1 | 0,2376 | 0,2226 |
-| 2 | 0,2522 | 0,2358 |
-| 3 | 0,2668 | 0,2236 |
+| 1 | 0,2559 | 0,2351 |
+| 2 | 0,2373 | 0,2195 |
+| 3 | 0,2633 | 0,2271 |
 | **rerata ± sb** | **0,2522 ± 0,0134** | **0,2273 ± 0,0078** |
 
 Macro-F1 akhir masih di bawah acuan acak 0,25. Batas utama interpretasi adalah
