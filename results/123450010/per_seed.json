@@ -1,10 +1,10 @@
 {
   "1": {
     "metrik": {
-      "val_acc": 0.273177,
-      "val_macro_f1": 0.192088
+      "val_acc": 0.262052,
+      "val_macro_f1": 0.200338
     },
-    "durasi_detik": 163.7,
+    "durasi_detik": 192.7,
     "konfigurasi": {
       "latent": 16,
       "derau": 0.1,
@@ -17,15 +17,15 @@
       "pralatih": true,
       "finetune": true
     },
-    "rekon_val_mse": 0.16195251047611237,
+    "rekon_val_mse": 0.16160009801387787,
     "n_parameter": 66148
   },
   "2": {
     "metrik": {
-      "val_acc": 0.257108,
-      "val_macro_f1": 0.210795
+      "val_acc": 0.349815,
+      "val_macro_f1": 0.276507
     },
-    "durasi_detik": 210.1,
+    "durasi_detik": 223.8,
     "konfigurasi": {
       "latent": 16,
       "derau": 0.1,
@@ -38,15 +38,15 @@
       "pralatih": true,
       "finetune": true
     },
-    "rekon_val_mse": 0.1358645260334015,
+    "rekon_val_mse": 0.13303141295909882,
     "n_parameter": 66148
   },
   "3": {
     "metrik": {
-      "val_acc": 0.285538,
-      "val_macro_f1": 0.21987
+      "val_acc": 0.21508,
+      "val_macro_f1": 0.202577
     },
-    "durasi_detik": 196.9,
+    "durasi_detik": 245.7,
     "konfigurasi": {
       "latent": 16,
       "derau": 0.1,
@@ -59,7 +59,7 @@
       "pralatih": true,
       "finetune": true
     },
-    "rekon_val_mse": 0.13259084522724152,
+    "rekon_val_mse": 0.1324317753314972,
     "n_parameter": 66148
   }
 }

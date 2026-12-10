@@ -1,158 +1,135 @@
-# Capstone Deep Learning — starter tim
+# Diagnosis Beban Tidak Seimbang Kipas dari Getaran IMU
 
-Template repositori tim untuk **Capstone Deep Learning: Satu Kasus, Lima Keluarga Model**
-(Program Studi Sains Data ITERA, Data Science Workbench). Satu tim = satu repositori yang
-dibuat dari template ini; setiap anggota memiliki satu keluarga model dan satu folder.
+![Sampul proyek](reports/sampul-portofolio.svg)
 
-**Kasus dan dataset tiap tim berbeda.** Keduanya ditetapkan tim pengajar (dosen pengampu bersama
-pembimbing) dan tercatat di kartu *Kasus tim* pada Papan Tim Workbench beserta tautan
-datasetnya. Starter ini tidak memuat dataset apa pun; yang dibakukan adalah **cara
-mengevaluasi dan melaporkan**, sehingga lima model tim dibandingkan secara adil dan hasilnya
-dapat direproduksi.
+**Capstone Deep Learning · Tim 08 · Tema Mesin dan Energi · Draf portofolio**
 
-## Struktur
+Proyek ini membandingkan model deep learning dan pembanding klasik untuk mengetahui
+apakah jumlah mur pada bilah kipas dapat dikenali dari getaran IMU saat pemasangan
+berbeda. Temuan utama: pada data yang tersedia, model belum dapat membedakan empat
+taraf beban dengan andal lintas-pemasangan.
 
-```text
-src/common/        milik starter — jangan diubah: evaluate (penilai), split (split beku), manifest (data_hash), baseline
-src/protokol/      milik tim, DIBEKUKAN setelah Sprint 0 dengan persetujuan pembimbing: data.py (pemuat kasus tim), PROTOKOL.md
-data/              dataset kasus tim (tidak di-commit; lihat data/MANIFEST.json)
-models/<nim>/      milik satu anggota — kode model, run.py
-results/<nim>/     berkas hasil anggota: pred_val.npy, pred_test.npy, metrics.json
-reports/individu/<nim>.md   laporan perorangan (≤ 1200 kata)
-reports/tim.md     laporan tim (6 bagian)
-AI_LOG.md          catatan pemakaian AI tim
-run_all.py         satu perintah: jalankan semua model dan rakit tabel komparasi
-```
+## Pertanyaan dan data
 
-## Sprint 0: membekukan protokol tim
+**Pertanyaan:** apakah sinyal enam sumbu IMU dapat mengidentifikasi 0, 1, 2, atau 3
+mur pada kipas, termasuk pada pemasangan yang tidak dipakai saat pelatihan?
 
-Penjaga Data \& Evaluasi mengerjakan ini bersama tim, lalu meminta persetujuan pembimbing
-lewat *pull request* ke `main`:
-
-1. Unduh dataset dari tautan di kartu *Kasus tim* ke `data/` (folder ini tidak di-commit).
-   Isi `data/MANIFEST.json` dengan tautan sumber dan daftar berkas; `src.common.manifest`
-   menghitung `data_hash` dari isi berkas itu, sehingga semua anggota memakai data yang sama.
-2. Isi `src/protokol/data.py`: fungsi `muat()` mengembalikan `X_train, y_train, X_val, y_val,
-   X_test, y_test` memakai split beku dari `src.common.split` (seed 2026). Contoh lengkap
-   untuk Fashion-MNIST ada di `src/protokol/contoh_fashion_mnist.py`.
-3. Tulis `src/protokol/PROTOKOL.md`: jenis tugas (`klasifikasi` atau `regresi`), metrik utama,
-   ukuran split, anggaran komputasi, dan aturan evaluasi data uji (sekali, di sprint terakhir).
-4. Jalankan baseline untuk memastikan jalur evaluasi hidup:
-
-   ```bash
-   pip install -r requirements.txt
-   python -m src.common.baseline --seed 2026
-   ```
-
-   Hasilnya di `results/baseline/metrics.json`: batas bawah yang harus dilampaui setiap model.
-
-Setelah *pull request* protokol digabung, `src/protokol/` tidak diubah lagi sampai akhir;
-perubahan hanya lewat *pull request* yang disetujui pembimbing.
-
-## Sprint 1 dan seterusnya: model tiap anggota
-
-1. Salin `models/TEMPLATE/` menjadi `models/<nim>/`, isi `run.py` sesuai `models/README.md`.
-2. Jalankan tiga seed pada konfigurasi akhir:
-
-   ```bash
-   python models/<nim>/run.py --seed 1 && python models/<nim>/run.py --seed 2 && python models/<nim>/run.py --seed 3
-   ```
-
-   Setiap run menulis `results/<nim>/metrics.json` lewat `src.common.evaluate`; Local Runner
-   memeriksanya (skema `metrik/seed/data_hash`, isi sama dengan HEAD) saat *Periksa artefak*
-   ditekan di aplikasi DSWorkbench.
-3. Perintah reproduksi tim (dinilai pada sprint terakhir): `python run_all.py`.
-
-## Reproduksi Tim 8 (klasifikasi 0–3 mur dari IMU MPU6050)
-
-Data tidak di-commit. Letakkan arsip sesi di `data/` (lihat `data/MANIFEST.json` dan `data/CATATAN-SESI.md`), lalu dari akar repo:
-
-```bash
-pip install -r requirements.txt
-py -m src.common.baseline --seed 2026
-py models/122450039/run.py --seed 1    # CNN
-py models/122450041/run.py --seed 1    # RNN
-py models/123450009/run.py --seed 1    # Transformer
-py models/123450010/run.py --seed 1    # Autoencoder
-py sprint/sprint-1/periksa_metrics_semua_123450010.py   # validitas metrics.json semua jalur
-py run_all.py                           # semua model + tabel komparasi
-```
-
-`data_hash` yang benar untuk tim: `7a9fdbd8bfc6ef43e1a9c67599a24497` (sejak Sprint 2; sebelumnya `e952a9c4…` dari dua berkas).
-
-Perintah memakai `py` (Windows); di Linux/macOS ganti dengan `python`. Contoh ini memakai seed 1; hasil akhir memakai seed 1, 2, 3 (lihat bagian Sprint 1).
-
-## Yang dibakukan untuk semua tim
-
-- Split latih/validasi beku dari data latih dengan seed 2026 (`src/common/split.py`); data uji
-  hanya dievaluasi **sekali** oleh Penjaga Data pada sprint terakhir (`--final`).
-- Metrik: klasifikasi → akurasi dan macro-F1; regresi → RMSE, MAE, R². Metrik utama ditulis di
-  `PROTOKOL.md`. Hasil konfigurasi akhir dilaporkan sebagai rerata ± simpangan baku dari 3 seed.
-- Anggaran komputasi ≤ 20 menit pelatihan per run di CPU laptop (atau sesuai yang disetujui
-  pembimbing untuk kasus tim); catat `--durasi` dan `--perangkat`.
-- `data_hash` dihitung dari berkas di `data/MANIFEST.json` dan split; jangan diisi manual.
-
-## Jalur model
-
-| Jalur | Keluarga | Modul |
-|---|---|---|
-| `cnn` | CNN (1D/2D sesuai data) | 05 |
-| `tl` | Transfer learning / fine-tuning model pralatih | 06 |
-| `rnn` | RNN → LSTM/GRU | 07–08 |
-| `trf` | Transformer encoder | 09 |
-| `ae` | Autoencoder → representasi untuk klasifikasi/regresi/anomali | — |
-
-Pembimbing boleh menyesuaikan pilihan jalur dengan sifat data kasus tim. Syarat semua model:
-optimizer dengan alasan tertulis, ≥ 1 regularisasi, tuning hyperparameter dengan catatan
-pencarian, ≥ 2 ablation, 3 seed pada konfigurasi akhir.
-
-Lisensi: MIT. Repo ini masuk Galeri Capstone sebagai portofolio setelah semester berakhir.
-
-## Purwarupa B-min — inferensi RNN/GRU (122450041)
-
-Purwarupa ini memilih **jalur RNN/GRU** sebagai kotak inferensi satu jendela
-getaran 1 detik → 4 skor kelas (0–3 mur). Alasan pemilihan menyebut akurasi
-**dan** latensi/ukuran, bukan hanya metrik tertinggi:
-
-| Butir | Nilai |
+| Unsur | Rincian |
 |---|---|
-| Model | GRU dua arah, hidden 64, 2 lapis (konfigurasi akhir Sprint 2; artefak ONNX dari seed 1) |
-| Akurasi lintas-pemasangan (S0) | 3 seed: `val_macro_f1 0,1707 ± 0,0066` / `val_acc 0,2357 ± 0,0386` — **di bawah baseline** |
-| Ukuran ONNX | **408,8 KB** (`models/122450041/artefak/gru_kipas.onnx`) |
-| Latensi 1 jendela di CPU | **5,41 ms** median (ONNX Runtime 1.32, 1 thread, 20 ulangan) |
-| Contoh | 5 jendela dari data **validasi** (bukan uji) |
+| Sesi | Meja uji 5 V, `sesi-20261116-182908`, direkam 16 November 2026 |
+| Kondisi | 144 kondisi: 4 kecepatan kipas (PWM 100, 160, 220, 255) × 4 taraf mur × 3 pemasangan |
+| Label | Jumlah mur pada bilah kipas: 0, 1, 2, atau 3 |
+| Masukan | IMU enam kanal (ax, ay, az, gx, gy, gz); laju terukur sekitar 386 Hz, diinterpolasi ke 400 sampel/detik |
+| Berkas sumber | `imu.csv`, `label.csv`, `aktuator.csv`, `rencana.yaml`; dirujuk di [`data/MANIFEST.json`](data/MANIFEST.json) |
+| Mutu rekaman | 10 kondisi memiliki laju di bawah 350 Hz; 88 dari 2.448 jendela dibuang karena sampel/celah tidak memenuhi batas. Tidak ada kondisi yang dikeluarkan dari sesi. |
 
-> **Disclaimer ilmiah.** F1 lintas-pemasangan tidak mendukung klaim diagnosis.
-> Artefak ini menunjukkan alur inferensi dan biayanya, bukan model yang siap
-> dipakai. Ablation S1 (validasi dari pemasangan yang sama) naik ke F1 0,5189—
-> bukti hafalan pemasangan, sehingga protokol final **tidak** diganti ke S1.
+Data sesi tidak disimpan di Git. Untuk mendapatkannya, gunakan arsip asli
+`tim08_sesi-20261116-182908.tar.gz` dari Kartu Data meja milik tim, ekstrak isi
+sesi ke `data/sesi-20261116-182908/`, lalu cocokkan berkasnya dengan
+[`data/MANIFEST.json`](data/MANIFEST.json). **Tidak ada pengambilan data ulang.**
+Audio yang mungkin ada di arsip tidak digunakan.
 
-Contoh inferensi (prediksi vs label) dari `reports/sprint-2/inferensi_contoh.json`:
+## Protokol evaluasi
 
-| # | Label | Prediksi | Keyakinan | Blok / pasang / kipas | Benar? |
-|---:|---|---|---:|---|---|
-| 1 | 0 mur | 0 mur | 0,396 | 1 / 1 / 100 | ya |
-| 2 | 1 mur | 0 mur | 0,381 | 2 / 1 / 100 | tidak |
-| 3 | 2 mur | 1 mur | 0,364 | 0 / 1 / 255 | tidak |
-| 4 | 3 mur | 0 mur | 0,398 | 3 / 1 / 100 | tidak |
-| 5 | 0 mur | 2 mur | **0,945** | 1 / 1 / 255 | tidak |
+Unit pemisahan adalah **pemasangan/blok**, bukan jendela. Pengembangan memakai
+lipatan 0: latih dari satu pemasangan, validasi dari pemasangan lain, dan satu
+pemasangan ketiga tetap ditahan. Terdapat 1.442 jendela latih, 809 validasi, dan
+807 uji. Normalisasi hanya dihitung dari data latih. Metrik utama adalah F1-makro
+empat kelas; tebakan acak seragam menjadi acuan 0,25. Evaluasi data uji tidak
+dijalankan pada rangkaian Sprint 2 ini (`n_test = 0`).
 
-Baris 5 adalah contoh paling penting: model sangat yakin (0,945) tetapi salah.
-Keyakinan tinggi pada satu jendela tidak boleh dibaca sebagai diagnosis.
+## Perbandingan model
 
-Menjalankan:
+Nilai adalah rerata ± simpangan baku sampel dari seed 1–3 pada validasi lintas-
+pemasangan. Rincian hasil ada di
+[`reports/hasil_komparasi.md`](reports/hasil_komparasi.md).
+
+| Jalur | Model | Akurasi validasi | F1-makro validasi |
+|---|---|---:|---:|
+| Baseline | Softmax NumPy | 0,2188 ± 0,0057 | 0,1958 ± 0,0069 |
+| Non-DL | Random Forest | 0,2027 ± 0,0064 | 0,1810 ± 0,0066 |
+| CNN | STFT + CNN 2D | 0,2522 ± 0,0134 | 0,2273 ± 0,0078 |
+| RNN | GRU dua arah | 0,2357 ± 0,0386 | 0,1707 ± 0,0066 |
+| Transformer | Encoder patch | 0,2068 ± 0,0093 | 0,1807 ± 0,0088 |
+| Autoencoder | AE + classifier | 0,2756 ± 0,0684 | 0,2265 ± 0,0433 |
+
+Semua jalur berada dekat atau di bawah F1 acak 0,25. Diagnostik RMS menunjukkan
+variasi pemasangan dapat menyamai atau melampaui efek penambahan mur. Karena itu,
+hasil ini tidak membuktikan bahwa model dapat mendiagnosis jumlah mur pada
+pemasangan baru. Detail metode dan batas interpretasi ada di
+[`reports/tim.md`](reports/tim.md).
+
+## Purwarupa B-min
+
+Purwarupa inferensi menggunakan **GRU/ONNX** dari jalur RNN. Berkas ONNX berukuran
+**408,8 KB** dengan latensi median **5,41 ms** per jendela pada CPU (ONNX Runtime,
+satu thread). Nilai tersebut menunjukkan biaya inferensi, bukan kelayakan diagnosis.
+
+Contoh dari validasi: label **0 mur**, prediksi **2 mur**, keyakinan **0,945** —
+prediksi salah dengan keyakinan tinggi. Lihat
+[`models/122450041/artefak/README.md`](models/122450041/artefak/README.md) dan
+[`reports/sprint-2/inferensi_contoh.json`](reports/sprint-2/inferensi_contoh.json).
+
+## Anggota
+
+| Nama | NIM | Jalur |
+|---|---:|---|
+| Khoirul Anam | 122450039 | CNN dan pembanding non-DL |
+| Oktavia Nurwinda Puspitasari | 122450041 | RNN/GRU |
+| May Talitha Dahlia | 123450009 | Transformer |
+| Devi Rahayu | 123450010 | Autoencoder dan penjaga data/evaluasi |
+
+Catatan kerja tim: [`reports/tim.md`](reports/tim.md) · Penggunaan AI:
+[`AI_LOG.md`](AI_LOG.md) · Repositori:
+[GitHub Tim 08](https://github.com/khoirulanama/Capstone_TIM_8).
+
+## Cara menjalankan ulang
+
+### 1. Klon, siapkan Python, dan data
 
 ```bash
-# inferensi 5 contoh validasi (ONNX Runtime bila tersedia)
-python models/122450041/inferensi.py
-# atau di Python 3.12 yang memiliki onnxruntime:
-py -3.12 models/122450041/inferensi.py --json-out reports/sprint-2/inferensi_contoh.json
+git clone https://github.com/khoirulanama/Capstone_TIM_8.git
+cd Capstone_TIM_8
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
 
-# diagnostik mengapa model belum layak (RMS per mur × kecepatan × pemasangan)
-python models/122450041/diagnostik.py
+# Data (satu kali) — audio tidak dipakai
+mkdir -p data/sesi-20261116-182908
+# Ekstrak arsip sesi-20261116-182908 dari Kartu Data meja ke folder di atas.
+# Cocokkan isi dengan data/MANIFEST.json.
 ```
 
-Diagnostik M0/M1 menunjukkan pada kecepatan 220–255 selisih RMS
-antar-pemasangan 1,7–3,0 kali selisih antar-taraf mur; urutan RMS berubah
-antar-blok. Karena itu purwarupa menyertakan tabel diagnostik, bukan hanya
-tabel prediksi.
+Di Windows PowerShell, aktifkan environment dengan
+`.venv\Scripts\Activate.ps1` setelah membuatnya melalui `python -m venv .venv`.
+
+### 2. Mutu, uji, model, dan analisis
+
+Jalankan dari akar repositori setelah data tersedia:
+
+```bash
+python -m src.protokol.mutu          # reports/mutu-data.md (konsistensi mur antar-blok)
+python -m pytest -q
+python run_all.py --seeds 1 2 3
+python -m src.protokol.analisis      # reports/kesalahan.md
+```
+
+`run_all.py` melatih baseline, non-DL, dan semua jalur anggota untuk seed yang
+diberikan, lalu membuat `reports/hasil_komparasi.md`. Seed yang sudah tersimpan
+hanya digunakan bila opsi `--lanjutkan` diberikan dan `data_hash` masih sama.
+Jangan tambahkan `--final`: data uji belum dievaluasi untuk laporan ini.
+
+## Catatan
+
+- Data dan protokol dibatasi pada satu sesi meja; hasil tidak otomatis berlaku pada kipas, sensor, atau pemasangan lain.
+- F1 lintas-pemasangan yang rendah serta variasi RMS antar-pemasangan membatasi jawaban terhadap pertanyaan utama.
+- Repo ini adalah draf akademik untuk ditinjau dosen, bukan sistem diagnosis siap pakai.
+
+## Reproduksi klon bersih
+
+Diuji pada Windows 11 x64, Python 3.11.5, CPU laptop, 10 Desember 2026.
+Klon bersih commit `635204a`; `pip install -r requirements.txt`, mutu data,
+`pytest` (13 lulus), `python run_all.py --seeds 1 2 3`, dan analisis selesai
+dalam **1 jam 15 menit** (waktu dinding, termasuk instalasi dependensi).
+Semua 18 metrik memuat `data_hash`
+`7a9fdbd8bfc6ef43e1a9c67599a24497`, sama dengan MANIFEST. Rincian komparasi
+yang dihasilkan ulang ada di [`reports/hasil_komparasi.md`](reports/hasil_komparasi.md).

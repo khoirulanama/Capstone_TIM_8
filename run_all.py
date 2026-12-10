@@ -1,6 +1,6 @@
 """Satu perintah reproduksi tim.
 
-    python run_all.py [--seeds 1 2 3] [--final] [--hanya <nim> ...] [--tanpa-latih]
+    python run_all.py [--seeds 1 2 3] [--final] [--hanya <nim> ...] [--lanjutkan] [--tanpa-latih]
 
 Menjalankan baseline dosen dan ``models/<nim>/run.py`` setiap anggota untuk tiap seed, lalu
 merakit ``reports/hasil_komparasi.md`` dari ``results/*/metrics.json`` dengan rerata dan
@@ -92,6 +92,8 @@ def _main() -> None:
     ap.add_argument("--final", action="store_true")
     ap.add_argument("--hanya", nargs="*", default=None, help="NIM tertentu saja")
     ap.add_argument("--tanpa-baseline", action="store_true")
+    ap.add_argument("--lanjutkan", action="store_true",
+                    help="pakai seed yang tersimpan jika data_hash cocok; default menjalankan ulang")
     ap.add_argument("--tanpa-latih", action="store_true",
                     help="rakit tabel dari metrics.json yang sudah ada tanpa melatih ulang")
     a = ap.parse_args()
@@ -101,7 +103,7 @@ def _main() -> None:
     baseline_path = AKAR / "results" / "baseline" / "metrics.json"
     if not a.tanpa_baseline and not a.tanpa_latih:
         for s in a.seeds:
-            hasil = None if a.final else _hasil_seed_tersimpan("baseline", s, expected_hash)
+            hasil = _hasil_seed_tersimpan("baseline", s, expected_hash) if a.lanjutkan and not a.final else None
             if hasil:
                 print(f"pakai hasil baseline seed {s} dari per_seed.json (hash cocok)")
             else:
@@ -115,7 +117,7 @@ def _main() -> None:
     rf_script = AKAR / "models" / "122450039" / "non_dl.py"
     if rf_script.exists() and not a.tanpa_latih:
         for s in a.seeds:
-            hasil = None if a.final else _hasil_seed_tersimpan("non_dl", s, expected_hash)
+            hasil = _hasil_seed_tersimpan("non_dl", s, expected_hash) if a.lanjutkan and not a.final else None
             if hasil:
                 print(f"pakai hasil non-DL seed {s} dari per_seed.json (hash cocok)")
             else:
@@ -131,7 +133,7 @@ def _main() -> None:
     for m in anggota:
         if not a.tanpa_latih:
             for s in a.seeds:
-                hasil = None if a.final else _hasil_seed_tersimpan(m.name, s, expected_hash)
+                hasil = _hasil_seed_tersimpan(m.name, s, expected_hash) if a.lanjutkan and not a.final else None
                 if hasil:
                     print(f"pakai hasil {m.name} seed {s} dari per_seed.json (hash cocok)")
                 else:

@@ -1,33 +1,31 @@
-# Kontrak `models/<nim>/run.py`
+# Model dan reproduksi
 
-Setiap anggota memiliki satu folder `models/<nim>/` (hanya pemiliknya yang boleh mengubah).
-Isinya bebas (PyTorch dianjurkan, sesuai Modul 03–09), dengan satu syarat: skrip `run.py`
-yang dapat dipanggil `run_all.py` dan menulis hasil lewat penilai dosen.
+Setiap folder NIM berisi satu jalur model dengan `run.py` sebagai antarmuka yang
+dipanggil oleh `run_all.py`. Semua model memakai `src.protokol.data.muat()`, seed
+yang diberikan, dan hanya menilai data validasi kecuali opsi `--final` dipakai
+(pada evaluasi terakhir yang dikendalikan Penjaga Data).
+
+| NIM | Jalur | Model |
+|---|---|---|
+| 122450039 | CNN | Log-STFT + CNN 2D |
+| 122450041 | RNN | GRU dua arah |
+| 123450009 | Transformer | Encoder patch |
+| 123450010 | AE | Autoencoder + classifier |
+
+Contoh satu jalur:
 
 ```bash
-python models/<nim>/run.py --seed 1            # latih + prediksi validasi
-python models/<nim>/run.py --seed 1 --final    # sprint terakhir: + prediksi data uji (sekali)
+python models/122450039/run.py --seed 1
 ```
 
-Yang wajib dilakukan `run.py`:
+Untuk membandingkan seluruh jalur dan baseline dalam tiga seed, siapkan data sesuai
+bagian **Cara menjalankan ulang** di README utama, lalu jalankan:
 
-1. Memuat data lewat `src.common.split.muat_split()` (jangan membuat split sendiri).
-2. Menetapkan seed dari argumen `--seed` ke NumPy dan PyTorch (`torch.manual_seed`).
-3. Menulis prediksi validasi ke `results/<nim>/pred_val.npy` (array int label 0–9, panjang 6.000).
-   Dengan `--final`, juga `results/<nim>/pred_test.npy` (panjang 10.000) dari `src.common.data.muat("test")`.
-4. Memanggil penilai dosen, bukan menghitung metrik sendiri:
+```bash
+python run_all.py --seeds 1 2 3
+```
 
-   ```python
-   subprocess.run([sys.executable, "-m", "src.common.evaluate", "--nim", NIM, "--model", "cnn",
-                   "--seed", str(seed), "--pred-val", "results/NIM/pred_val.npy",
-                   "--durasi", f"{durasi:.1f}", "--perangkat", "cpu laptop"], check=True, cwd=AKAR)
-   ```
-
-5. Menyimpan catatan pencarian hyperparameter dan hasil ablation di `models/<nim>/catatan.md`
-   (angka ringkasan 3 seed juga ditulis di laporan perorangan).
-
-`metrics.json` yang ditulis penilai adalah **berkas hasil** yang diperiksa Local Runner
-(*Periksa artefak* di aplikasi DSWorkbench). Jangan menyuntingnya dengan tangan; jalankan
-ulang `run.py` bila ingin mengganti angkanya, lalu *commit*.
-
-Folder `models/TEMPLATE/` berisi kerangka `run.py` yang sudah memenuhi kontrak ini.
+Hasil metrik baku ditulis ke `results/<nim>/metrics.json`; hasil setiap seed juga
+disimpan di `results/<nim>/per_seed.json`. Model besar/checkpoint tidak dibutuhkan
+untuk reproduksi dan tidak disimpan dalam repo. Satu artefak ONNX kecil tersedia
+khusus demonstrasi B-min di `models/122450041/artefak/`.

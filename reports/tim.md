@@ -1,4 +1,4 @@
-# Laporan tim — <Nama tim>
+# Laporan Tim 08 — Diagnosis Beban Tidak Seimbang Kipas
 
 Satu dokumen bersama, enam bagian. Angka di bagian Hasil ditarik dari `results/*/metrics.json`
 (tabel otomatis: `reports/hasil_komparasi.md` dari `python run_all.py`).
@@ -8,9 +8,9 @@ Satu dokumen bersama, enam bagian. Angka di bagian Hasil ditarik dari `results/*
 Tim membandingkan lima keluarga model (CNN, RNN/GRU, Transformer, Autoencoder,
 dan pembanding non-DL Random Forest) pada kasus diagnosis beban tidak seimbang
 kipas dari jendela getaran IMU 1 detik. Temuan utama: pada split
-lintas-pemasangan yang benar, semua model hanya sedikit di atas—bahkan ada yang
-di bawah—tebakan acak; skor tinggi yang muncul pada validasi seblok berasal dari
-kebocoran pemasangan, bukan kemampuan generalisasi.
+lintas-pemasangan, semua model berada dekat atau di bawah tebakan acak; skor tinggi
+yang muncul pada validasi seblok berasal dari kebocoran pemasangan, bukan kemampuan
+generalisasi.
 
 ## Protokol
 
@@ -26,17 +26,17 @@ mencakup empat berkas (aktuator, imu, label, rencana) sehingga `data_hash` menja
 
 ## Hasil
 
-Tabel lengkap: `reports/hasil_komparasi.md` (dibangkitkan `run_all.py`).
-Angka RNN di bawah adalah konfigurasi akhir 3 seed; model lain masih seed 1.
+Tabel lengkap: `reports/hasil_komparasi.md` (dibangkitkan `run_all.py`). Semua jalur
+dan baseline memakai tiga seed dengan hash data Sprint 2 yang sama.
 
-| Model | seed | val_acc | val_macro_f1 | durasi (s) |
-|---|---:|---:|---:|---:|
-| baseline softmax | 1 | 0,2237 | 0,2011 | 7 |
-| non-DL Random Forest | 1 | 0,1953 | 0,1735 | 18 |
-| CNN | 1 | 0,2559 | 0,2351 | 74 |
-| **RNN/GRU** | **1–3** | **0,2357 ± 0,0386** | **0,1707 ± 0,0066** | **384,0 ± 24,0** |
-| Transformer | 1 | 0,2015 | 0,1819 | 46 |
-| Autoencoder | 1 | 0,2621 | 0,2003 | 170 |
+| Model | seed | val_acc | val_macro_f1 |
+|---|---:|---:|---:|
+| baseline softmax | 1–3 | 0,2188 ± 0,0057 | 0,1958 ± 0,0069 |
+| non-DL Random Forest | 1–3 | 0,2027 ± 0,0064 | 0,1810 ± 0,0066 |
+| CNN | 1–3 | 0,2522 ± 0,0134 | 0,2273 ± 0,0078 |
+| RNN/GRU | 1–3 | 0,2357 ± 0,0386 | 0,1707 ± 0,0066 |
+| Transformer | 1–3 | 0,2068 ± 0,0093 | 0,1807 ± 0,0088 |
+| Autoencoder | 1–3 | 0,2756 ± 0,0684 | 0,2265 ± 0,0433 |
 
 Analisis kesalahan RNN: kelas 2 hampir tidak pernah benar (F1 0,008 pada seed 1);
 prediksi condong ke kelas 0–1. Pola ini konsisten dengan tidak adanya pemisahan
@@ -64,9 +64,12 @@ di atas baseline, tetapi selisihnya belum cukup untuk klaim ilmiah.
 ## Pembagian kerja
 | Anggota | NIM | Jalur | Tugas sampingan | Bagian laporan yang ditulis |
 |---|---|---|---|---|
+| Khoirul Anam | 122450039 | CNN | CNN dan pembanding Random Forest, ablation Sprint 2 | Bagian CNN dan pembanding |
 | Oktavia Nurwinda Puspitasari | 122450041 | RNN/GRU | Ablation Sprint 2, purwarupa ONNX, verifikasi artefak | Bagian RNN, ablation, purwarupa B-min |
+| May Talitha Dahlia | 123450009 | Transformer | Transformer dan ablation Sprint 2 | Bagian Transformer |
+| Devi Rahayu | 123450010 | Autoencoder | Penjaga Data & Evaluasi, diagnostik mutu data | Bagian AE, mutu data, protokol |
 
-Komponen yang tidak tersedia (bila ada): siapa, mengapa, dan dampaknya pada komparasi.
+Semua empat jalur anggota dan baseline tersedia pada tabel komparasi.
 
 ## Bagian RNN/GRU (122450041) — Sprint 2
 
@@ -96,10 +99,10 @@ pemasangan, bukan generalisasi.
 
 | Seed | val_acc | val_macro_f1 | Durasi (s) |
 |---:|---:|---:|---:|
-| 1 | 0,2522 | 0,1764 | 411,0 |
-| 2 | 0,2633 | 0,1722 | 365,2 |
-| 3 | 0,1916 | 0,1635 | 375,9 |
-| **Rerata ± sb** | **0,2357 ± 0,0386** | **0,1707 ± 0,0066** | 384,0 ± 24,0 |
+| 1 | 0,2522 | 0,1764 | 642,2 |
+| 2 | 0,2633 | 0,1722 | 854,1 |
+| 3 | 0,1916 | 0,1635 | 850,0 |
+| **Rerata ± sb** | **0,2357 ± 0,0386** | **0,1707 ± 0,0066** | 782,1 ± 121,2 |
 
 Pembanding: baseline softmax 0,2011; Random Forest non-DL 0,1735. Rerata RNN
 (0,1707) di bawah keduanya.
