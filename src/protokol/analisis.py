@@ -18,11 +18,16 @@ LABELS = ("0 mur", "1 mur", "2 mur", "3 mur")
 
 def main() -> None:
     _, _, _, y_val, _, _ = data.muat()
+    meta_val = data.muat_meta()["val"]
+    speed = np.asarray(meta_val["kipas"]).ravel()
+    if len(speed) != len(y_val):
+        raise ValueError("metadata kecepatan tidak sejajar dengan label validasi")
     names = ["baseline", "non_dl"] + sorted(
         path.name for path in (ROOT / "models").iterdir()
         if path.is_dir() and (path / "run.py").exists()
     )
     rows = []
+    speed_rows = []
     sections = []
     for name in names:
         folder = ROOT / "results" / name
@@ -43,6 +48,11 @@ def main() -> None:
         if metrics.get("data_hash") != data_hash:
             raise ValueError(f"{name}: data_hash berbeda dari MANIFEST")
         rows.append((name, int(metrics["seed"]), accuracy, f1))
+        per_speed = {
+            int(pwm): float(np.mean(pred[speed == pwm] == np.asarray(y_val)[speed == pwm]))
+            for pwm in np.unique(speed)
+        }
+        speed_rows.append((name, int(metrics["seed"]), per_speed))
         header = "| Label benar \\ Prediksi | " + " | ".join(LABELS) + " |"
         rule = "|---|" + "---:|" * 4
         body = [f"| {LABELS[i]} | " + " | ".join(str(int(v)) for v in cm[i]) + " |" for i in range(4)]
@@ -53,13 +63,23 @@ def main() -> None:
         "|---|---:|---:|---:|",
     ]
     summary.extend(f"| {name} | {seed} | {acc:.4f} | {f1:.4f} |" for name, seed, acc, f1 in rows)
+    speed_summary = [
+        "| Jalur | Seed terakhir | PWM 100 | PWM 160 | PWM 220 | PWM 255 |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    speed_summary.extend(
+        f"| {name} | {seed} | " + " | ".join(f"{scores.get(pwm, float('nan')):.4f}" for pwm in (100, 160, 220, 255)) + " |"
+        for name, seed, scores in speed_rows
+    )
     text = "\n".join([
         "# Analisis kesalahan validasi", "",
         f"Data hash: `{manifest.data_hash(f'split:{split.SEED_SPLIT}'.encode())}`. "
         "Analisis menggunakan validasi lipatan 0 "
         "dan prediksi seed terakhir yang disimpan di `results/<jalur>/pred_val.npy`. "
         "Data uji tidak dibaca.", "",
-        *summary, "", "Matriks konfusi dihitung dengan baris sebagai label benar dan kolom sebagai prediksi.", "",
+        *summary, "", "## Akurasi validasi per kecepatan", "",
+        "Diagnostik seed terakhir; kelompok dibentuk dari metadata PWM untuk jendela validasi yang sama.",
+        "", *speed_summary, "", "Matriks konfusi dihitung dengan baris sebagai label benar dan kolom sebagai prediksi.", "",
         *sections,
     ])
     out = ROOT / "reports" / "kesalahan.md"

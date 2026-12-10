@@ -4,6 +4,10 @@ Satu baris per pemakaian AI yang bermakna (ChatGPT, Claude, Copilot, Bravais, da
 Ringkas dan jujur; transkrip penuh tidak diminta. Yang dinilai bukan "pakai AI atau tidak",
 melainkan "mengerti atau tidak" — isi kolom terakhir dengan apa yang Anda ubah dari keluarannya.
 
+Untuk deklarasi Sprint 2, setiap anggota tetap mengisi baris penggunaan atau pernyataan
+tidak menggunakan AI sendiri. Catatan koordinasi di bawah bukan pengganti deklarasi
+anggota; identitas NIM pengguna ChatGPT pada sesi ini belum diketahui.
+
 | Tanggal | Siapa (NIM) | Alat | Untuk apa | Apa yang diubah dari keluarannya |
 |---|---|---|---|---|
 | 2026-10-31 | 122450039 | Antigravity | Sprint 0: Generator simulasi meja uji, protokol tim & baseline | Menyesuaikan pemotongan 1 detik awal transien, desimasi 400 Hz, windowing 1 s, serta group split sesi sesuai rancangan meja uji |
@@ -23,3 +27,4 @@ melainkan "mengerti atau tidak" — isi kolom terakhir dengan apa yang Anda ubah
 | 2026-12-06 | 122450041 | OpenCode (DeepSeek) | Sprint 2 RNN: ablation S0/S1, C0/C1, M0/M1, V0/V1; tiga seed konfigurasi akhir; purwarupa ONNX + `inferensi.py`; laporan dan PR | Menjalankan sendiri seluruh ablation pada data Sprint 1 apa adanya, menghitung RMS dari sinyal mentah, memeriksa bahwa S1 hanya bocor karena pemasangan sama (bukan protokol final), membandingkan C1 dengan konstanta mayoritas/tebakan acak, mengekspor ONNX dan mengukur latensi CPU, serta menulis ulang klaim agar tidak menyebut RNN sebagai model diagnosis yang layak |
 | 2026-12-07 | 123450010 | Claude | Sprint 2 kartu #24: uji pytest untuk pemotong/pemisah (`tests/`), skrip diagnostik mutu data (`sprint/sprint-2/diagnostik_data_123450010.py`), bagian protokol Sprint 2 di PROTOKOL.md, dan draf komentar ke pembimbing soal data_hash | Menjalankan sendiri `py -m pytest tests -q` (satu uji gagal pada percobaan pertama karena uji salah menghitung data_hash tanpa `split:2026`; diperbaiki), memeriksa angka diagnostik terhadap data meja (pemasangan uji lipatan 0 tidak dipakai), dan menelusuri bahwa `7a9fdbd8…` di kartu cocok dengan MANIFEST berisi empat berkas (aktuator, imu, label, rencana) sedangkan MANIFEST tim berisi dua (`e952a9c4…`); atas dasar itu MANIFEST diperbarui menjadi empat berkas sesuai DoD kartu #24 (hash menjadi `7a9fdbd8…`; hasil Sprint 1 perlu dilatih ulang oleh tiap anggota) |
 | 2026-12-07 | 122450041 | OpenCode (DeepSeek) | Menyelesaikan konflik PR #37 dengan `main` (PR #38 kartu #24) dan menyelaraskan `data_hash` tim | Menggabungkan baris AI_LOG dan paket `onnx`+`pytest` di requirements; menerima MANIFEST 4 berkas dari `main` (`data_hash` menjadi `7a9fdbd8…`) lalu menjalankan ulang evaluasi resmi dan ablation agar seluruh artefak RNN memakai hash baru; data Sprint 1 tidak diambil ulang |
+| 2026-12-10 | Tim 08 (NIM pengguna AI belum terkonfirmasi) | ChatGPT | Penyelarasan laporan Sprint 2 dengan hasil run clean clone, tabel akurasi per kecepatan, penyusunan draf Sprint Goal | Angka diperiksa terhadap `results/` dan hash MANIFEST; interpretasi sebab diberi label dugaan; data uji tidak digunakan. Entri koordinasi ini tidak menggantikan deklarasi penggunaan/tidak penggunaan AI oleh tiap anggota. |
