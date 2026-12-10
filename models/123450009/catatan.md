@@ -69,6 +69,17 @@ cukup membedakan kelas beban. Sinyal pembeda mungkin ada di domain frekuensi
 **Kesimpulan:** F1-makro RF melonjak dari 0,222 (S0) ke sempurna 1,000 (S1) hanya karena validasi diambil dari pemasangan yang sama dengan latih — bukti paling kuat bahwa fitur statistik (RMS, puncak, kurtosis, energi FFT) sangat spesifik terhadap pemasangan sensor, bukan terhadap taraf beban mur. Ini menguatkan temuan ablation Transformer: protokol resmi (lintas-pemasangan) wajib dipertahankan sebagai satu-satunya cara evaluasi yang valid untuk kasus ini.
 
 ## Hasil konfigurasi akhir
-Karena F1-makro pada protokol resmi (S0) tetap ≈ atau di bawah tebakan acak (lihat Ablation #1), sesuai aturan Sprint 2, konfigurasi akhir cukup **satu seed** — tidak perlu seed 2 dan 3.
+Setelah ablation diagnostik satu seed, konfigurasi akhir dijalankan tiga seed
+untuk komparasi tim. Validasi memakai protokol resmi lintas-pemasangan; data
+uji tidak dibuka.
 
-Seed 1 (data primer meja): val_acc = 0.2015, val_macro_f1 = 0.1759 (`results/123450009/metrics.json`, data_hash sesuai MANIFEST tim).
+| seed | val_acc | val_macro_f1 |
+|---:|---:|---:|
+| 1 | 0,2015 | 0,1819 |
+| 2 | 0,2176 | 0,1888 |
+| 3 | 0,2015 | 0,1713 |
+| **rerata ± sb** | **0,2068 ± 0,0093** | **0,1807 ± 0,0088** |
+
+Macro-F1 berada di bawah acuan acak 0,25. Lihat
+[`reports/hasil_komparasi.md`](../../reports/hasil_komparasi.md) untuk hasil
+semua jalur dan `data_hash` bersama.

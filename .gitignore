@@ -1,12 +1,34 @@
-# dataset kasus tim tidak di-commit; hanya manifesnya
+# Data sesi lokal dan turunannya tidak disimpan di Git; hanya manifes/QC publik.
 data/*
 !data/MANIFEST.json
 !data/CATATAN-SESI.md
 !data/qc_label.png
+data/sesi-*/
+data/*.csv
+data/*.npz
+data/cache/
+features/
+
+# Environment, cache Python, dan berkas sementara.
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Prediksi dan hasil antara dibangkitkan ulang oleh skrip.
+results/**/pred_*.npy
+reports/sprint-2/*_pred.npy
+reports/sprint-2/pred_*_seed*.npy
+
+# Checkpoint besar tidak dikomit; simpan hanya ONNX kecil demonstrasi B-min.
 *.pt
 *.pth
 *.ckpt
-__pycache__/
-.ipynb_checkpoints/
-.venv/
-# prediksi boleh di-commit (kecil); checkpoint model tidak
+*.safetensors
+*.onnx
+!models/122450041/artefak/gru_kipas.onnx

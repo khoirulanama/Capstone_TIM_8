@@ -4,20 +4,20 @@
       "val_acc": 0.255871,
       "val_macro_f1": 0.235095
     },
-    "durasi_detik": null
+    "durasi_detik": 70.2
   },
   "2": {
     "metrik": {
       "val_acc": 0.23733,
       "val_macro_f1": 0.219542
     },
-    "durasi_detik": null
+    "durasi_detik": 52.9
   },
   "3": {
     "metrik": {
       "val_acc": 0.263288,
       "val_macro_f1": 0.227137
     },
-    "durasi_detik": null
+    "durasi_detik": 46.4
   }
 }
