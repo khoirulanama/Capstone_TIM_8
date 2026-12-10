@@ -126,7 +126,7 @@ Jangan tambahkan `--final`: data uji belum dievaluasi untuk laporan ini.
 
 ## Reproduksi klon bersih
 
-Diuji pada Windows 11 x64, Python 3.11.5, CPU laptop, 10 Desember 2026.
+Diuji pada Windows x64, Python 3.11.5, CPU laptop, 10 Desember 2026.
 Klon bersih commit `635204a`; `pip install -r requirements.txt`, mutu data,
 `pytest` (13 lulus), `python run_all.py --seeds 1 2 3`, dan analisis selesai
 dalam **1 jam 15 menit** (waktu dinding, termasuk instalasi dependensi).
